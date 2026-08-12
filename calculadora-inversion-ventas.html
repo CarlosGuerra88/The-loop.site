@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Simulador de inversión, CAC y ROAS | The Loop</title>
+  <meta name="description" content="Simula tu inversión publicitaria, llamadas, ventas, CAC, ROAS, facturación contratada y efectivo cobrado con The Loop.">
+  <link rel="canonical" href="https://the-loop.site/calculadora-inversion-ventas.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Loop">
+  <meta property="og:title" content="Simulador de inversión, CAC y ROAS | The Loop">
+  <meta property="og:description" content="Proyecta llamadas, ventas, CAC, ROAS, facturación contratada y efectivo cobrado con supuestos visibles.">
+  <meta property="og:url" content="https://the-loop.site/calculadora-inversion-ventas.html">
+  <meta property="og:locale" content="es_EC">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Simulador de inversión, CAC y ROAS | The Loop">
+  <meta name="twitter:description" content="Proyecta llamadas, ventas, CAC, ROAS, facturación contratada y efectivo cobrado con supuestos visibles.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Simulador de inversión, CAC y ROAS",
+    "url": "https://the-loop.site/calculadora-inversion-ventas.html",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "es-EC",
+    "isAccessibleForFree": true,
+    "description": "Simula inversión publicitaria, llamadas, ventas, CAC, ROAS, facturación contratada y efectivo cobrado."
+  }
+  </script>
+
+  <style>
+    :root {
+      --black: #050505;
+      --panel: #0c0c0e;
+      --panel-2: #121216;
+      --panel-3: #18181d;
+      --violet: #7c3aed;
+      --violet-light: #a978ff;
+      --lime: #b6ff3b;
+      --lime-dark: #06160a;
+      --text: #f4f4f5;
+      --muted: rgba(255, 255, 255, 0.62);
+      --soft: rgba(255, 255, 255, 0.4);
+      --line: rgba(255, 255, 255, 0.12);
+      --danger: #ff6b7a;
+      --warning: #ffbf5b;
+      --success: #73e6a5;
+      --max: 1180px;
+      --radius: 18px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { color-scheme: dark; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background:
+        radial-gradient(circle at 85% 0%, rgba(124, 58, 237, 0.18), transparent 30rem),
+        radial-gradient(circle at 6% 65%, rgba(182, 255, 59, 0.055), transparent 28rem),
+        var(--black);
+      color: var(--text);
+      font: 400 16px/1.55 Inter, system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    body.menu-open { overflow: hidden; }
+    button, input, select { font: inherit; }
+    button, select, input[type="radio"] { cursor: pointer; }
+    a { color: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
+    .skip-link {
+      position: fixed;
+      top: 8px;
+      left: 8px;
+      z-index: 100;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--lime);
+      color: var(--lime-dark);
+      font-weight: 800;
+      transform: translateY(-160%);
+    }
+    .skip-link:focus { transform: translateY(0); }
+    :focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      border-bottom: 1px solid var(--line);
+      background: rgba(5, 5, 5, 0.88);
+      backdrop-filter: blur(16px);
+    }
+    .topbar .wrap { min-height: 64px; display: flex; align-items: center; gap: 24px; }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      flex-shrink: 0;
+      font: 900 18px/1 Manrope, sans-serif;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 18px var(--lime); }
+    .nav-links { display: flex; align-items: center; justify-content: center; gap: 21px; flex: 1; }
+    .nav-links a { color: var(--muted); font-size: 12.5px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--text); }
+    .nav-links a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--lime); text-underline-offset: 7px; }
+    .nav-cta, .cta-primary {
+      display: inline-flex;
+      min-height: 42px;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 17px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--lime);
+      color: var(--lime-dark);
+      font-family: Manrope, sans-serif;
+      font-weight: 900;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .nav-cta { flex-shrink: 0; font-size: 12px; }
+    .nav-cta:hover, .cta-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(182, 255, 59, 0.22); }
+    .mobile-nav-cta { display: none; }
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+      margin-left: auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+    }
+    .menu-toggle span { display: block; width: 20px; height: 2px; border-radius: 999px; background: currentColor; transition: transform 0.25s, opacity 0.2s; }
+    .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .hero { padding: 70px 0 42px; text-align: center; }
+    .eyebrow { margin: 0 0 14px; color: var(--lime); font-size: 11px; font-weight: 800; letter-spacing: 0.17em; text-transform: uppercase; }
+    h1, h2, h3 { margin: 0; font-family: Manrope, sans-serif; line-height: 1.08; letter-spacing: -0.035em; }
+    h1 { max-width: 16ch; margin-inline: auto; font-size: clamp(38px, 6vw, 68px); font-weight: 900; }
+    h1 span { color: var(--lime); }
+    .hero-copy { max-width: 68ch; margin: 22px auto 0; color: var(--muted); font-size: clamp(15px, 2vw, 18px); }
+    .hero-badges { display: flex; justify-content: center; flex-wrap: wrap; gap: 9px; margin: 25px 0 0; padding: 0; list-style: none; }
+    .hero-badge { padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,0.025); color: var(--muted); font-size: 12px; font-weight: 600; }
+    .jump-link { display: inline-flex; margin-top: 26px; color: var(--lime); font-weight: 800; text-underline-offset: 4px; }
+
+    .simulator { padding: 24px 0 86px; scroll-margin-top: 80px; }
+    .sim-grid { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 22px; align-items: start; }
+    .controls-column { display: grid; gap: 18px; }
+    .results-column { position: sticky; top: 84px; display: grid; gap: 16px; }
+    .card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.012)), var(--panel);
+      box-shadow: 0 20px 55px rgba(0,0,0,0.22);
+    }
+    .section-card { padding: 24px; }
+    .section-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; margin-bottom: 20px; }
+    .section-number { color: var(--violet-light); font: 800 11px/1 Inter, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; }
+    h2 { margin-top: 7px; font-size: clamp(21px, 3vw, 27px); font-weight: 900; }
+    .section-description { max-width: 54ch; margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+    .fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .fields.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .field { min-width: 0; }
+    .field label, .field-label { display: block; margin-bottom: 7px; color: var(--muted); font-size: 12px; font-weight: 700; }
+    .input-shell { display: flex; min-height: 46px; align-items: center; border: 1px solid var(--line); border-radius: 11px; background: var(--panel-2); transition: border-color 0.2s, box-shadow 0.2s; }
+    .input-shell:focus-within { border-color: var(--violet-light); box-shadow: 0 0 0 3px rgba(124,58,237,0.16); }
+    .prefix, .suffix { flex-shrink: 0; color: var(--soft); font-size: 13px; }
+    .prefix { padding-left: 13px; }
+    .suffix { padding-right: 13px; }
+    input[type="number"], input[type="text"], select {
+      width: 100%;
+      min-width: 0;
+      min-height: 44px;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--text);
+      font-weight: 700;
+    }
+    input[type="number"], input[type="text"] { padding: 10px 12px; }
+    select { padding: 10px 34px 10px 12px; }
+    .field-help { margin: 7px 0 0; color: var(--soft); font-size: 11px; }
+    .error-message { min-height: 1.4em; margin: 7px 0 0; color: var(--danger); font-size: 11px; font-weight: 700; }
+
+    .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+    .mode-option { position: relative; }
+    .mode-option input { position: absolute; opacity: 0; pointer-events: none; }
+    .mode-option label { display: block; min-height: 74px; padding: 14px; border: 1px solid var(--line); border-radius: 13px; background: var(--panel-2); cursor: pointer; }
+    .mode-option strong { display: block; font: 800 14px/1.2 Manrope, sans-serif; }
+    .mode-option span { display: block; margin-top: 5px; color: var(--muted); font-size: 11px; }
+    .mode-option input:checked + label { border-color: rgba(182,255,59,0.55); background: rgba(182,255,59,0.07); box-shadow: inset 0 0 0 1px rgba(182,255,59,0.16); }
+    .mode-option input:focus-visible + label { outline: 3px solid var(--lime); outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    .notice { margin: 14px 0 0; padding: 11px 13px; border-left: 3px solid var(--violet-light); border-radius: 0 9px 9px 0; background: rgba(124,58,237,0.08); color: var(--muted); font-size: 12px; }
+    .notice.warning { border-left-color: var(--warning); background: rgba(255,191,91,0.08); color: #ffe0a6; }
+
+    .program-list { display: grid; gap: 10px; }
+    .program-row { display: grid; grid-template-columns: minmax(160px,1.35fr) minmax(120px,0.8fr) minmax(100px,0.65fr) 42px; gap: 10px; align-items: end; padding: 13px; border: 1px solid var(--line); border-radius: 13px; background: var(--panel-2); }
+    .program-row .field label { font-size: 11px; }
+    .delete-program { width: 42px; height: 46px; border: 1px solid rgba(255,107,122,0.3); border-radius: 11px; background: rgba(255,107,122,0.08); color: var(--danger); font-size: 20px; }
+    .program-actions, .actions-row, .baseline-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .button {
+      display: inline-flex;
+      min-height: 42px;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 14px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: var(--panel-3);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .button:hover { border-color: rgba(182,255,59,0.42); }
+    .button.danger { color: var(--danger); }
+    .mix-status { margin: 12px 0 0; color: var(--muted); font-size: 12px; font-weight: 700; }
+    .mix-status.valid { color: var(--success); }
+    .mix-status.invalid { color: var(--danger); }
+
+    .baseline-state { padding: 13px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-2); color: var(--muted); font-size: 12px; }
+    .baseline-date { color: var(--text); font-weight: 700; }
+
+    .summary-card { overflow: hidden; border-color: rgba(182,255,59,0.25); }
+    .summary-head { padding: 19px 20px; border-bottom: 1px solid var(--line); background: linear-gradient(120deg, rgba(124,58,237,0.2), rgba(182,255,59,0.055)); }
+    .summary-head span { color: var(--lime); font-size: 10px; font-weight: 900; letter-spacing: 0.15em; text-transform: uppercase; }
+    .summary-head h2 { font-size: 23px; }
+    .metric-list { padding: 5px 20px 17px; }
+    .metric { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 14px; align-items: center; min-height: 57px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .metric:last-child { border-bottom: 0; }
+    .metric-label { color: var(--muted); font-size: 11px; }
+    .metric-value { font: 900 18px/1 Manrope, sans-serif; text-align: right; }
+    .metric-value.primary { color: var(--lime); font-size: 25px; }
+    .metric-help { grid-column: 1 / -1; margin: -9px 0 10px; color: var(--soft); font-size: 10px; }
+    .comparison { grid-column: 1 / -1; margin: -11px 0 9px; color: var(--soft); font-size: 10px; text-align: right; }
+    .comparison.good { color: var(--success); }
+    .comparison.bad { color: var(--danger); }
+    .funnel-summary { padding: 18px 20px; }
+    .funnel-summary h2 { font-size: 18px; }
+    .funnel-step { margin-top: 13px; }
+    .funnel-label { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 6px; color: var(--muted); font-size: 11px; }
+    .funnel-label strong { color: var(--text); }
+    .funnel-track { height: 9px; overflow: hidden; border-radius: 999px; background: var(--panel-3); }
+    .funnel-fill { width: var(--width, 0%); height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--violet), var(--lime)); transition: width 0.25s ease; }
+    .operational-note { margin: 14px 0 0; color: var(--muted); font-size: 11px; }
+    .privacy-note { margin: 0; padding: 0 7px; color: var(--soft); font-size: 10px; text-align: center; }
+    .cta-card { padding: 20px; text-align: center; }
+    .cta-card h2 { font-size: 20px; }
+    .cta-card p { margin: 10px 0 16px; color: var(--muted); font-size: 12px; }
+    .cta-primary { width: 100%; border-radius: 13px; font-size: 14px; }
+    .status-message { min-height: 1.4em; margin: 10px 0 0; color: var(--success); font-size: 11px; text-align: center; }
+
+    .footer { padding: 44px 0 54px; border-top: 1px solid var(--line); background: rgba(0,0,0,0.35); }
+    .footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
+    .footer-brand { font: 900 18px/1 Manrope, sans-serif; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 17px; }
+    .footer-links a { color: var(--soft); font-size: 11px; text-decoration: none; text-transform: uppercase; letter-spacing: 0.08em; }
+    .footer-links a:hover { color: var(--lime); }
+    .footer-copy { width: 100%; margin: 0; padding-top: 18px; border-top: 1px solid var(--line); color: rgba(255,255,255,0.3); font-size: 11px; }
+
+    @media (max-width: 1080px) {
+      .sim-grid { grid-template-columns: minmax(0,1fr) 350px; }
+      .nav-links { gap: 15px; }
+    }
+    @media (max-width: 960px) {
+      .topbar .wrap { min-height: 60px; }
+      .nav-cta { display: none; }
+      .menu-toggle { display: flex; }
+      .nav-links {
+        position: fixed;
+        top: 60px;
+        left: 0;
+        right: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 15px 24px 25px;
+        border-bottom: 1px solid var(--line);
+        background: rgba(5,5,5,0.98);
+        backdrop-filter: blur(18px);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-125%);
+        transition: transform 0.28s, opacity 0.22s, visibility 0.22s;
+      }
+      .nav-links.open { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); }
+      .nav-links a { display: block; padding: 14px 3px; border-bottom: 1px solid var(--line); color: var(--text); font-size: 15px; }
+      .nav-links a[aria-current="page"] { text-decoration: none; color: var(--lime); }
+      .mobile-nav-cta { display: block !important; margin-top: 14px; border: 0 !important; border-radius: 999px; background: var(--lime); color: var(--lime-dark) !important; text-align: center; font-weight: 900 !important; }
+      .sim-grid { grid-template-columns: 1fr; }
+      .results-column { position: static; }
+    }
+    @media (max-width: 720px) {
+      .wrap { width: min(100% - 28px, var(--max)); }
+      .hero { padding: 52px 0 28px; }
+      .simulator { padding-top: 16px; }
+      .section-card { padding: 18px; }
+      .fields, .fields.two { grid-template-columns: 1fr; }
+      .program-row { grid-template-columns: 1fr 1fr 42px; }
+      .program-row .field:first-child { grid-column: 1 / -1; }
+      .delete-program { grid-column: 3; grid-row: 2; }
+    }
+    @media (max-width: 480px) {
+      .wrap { width: min(100% - 20px, var(--max)); }
+      .brand { font-size: 16px; }
+      .hero-badges { display: grid; grid-template-columns: 1fr 1fr; }
+      .hero-badge { text-align: center; }
+      .mode-switch { grid-template-columns: 1fr; }
+      .program-row { grid-template-columns: 1fr; }
+      .program-row .field:first-child, .delete-program { grid-column: auto; grid-row: auto; }
+      .delete-program { width: 100%; }
+      .actions-row .button, .baseline-actions .button, .program-actions .button { flex: 1 1 100%; }
+      .metric-value { font-size: 17px; }
+      .footer .wrap { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+    @media print {
+      @page { margin: 14mm; }
+      html { color-scheme: light; }
+      body { background: #fff; color: #111; }
+      .topbar, .controls-column, .actions-row, .cta-card, .privacy-note, .footer, .skip-link, .jump-link, .hero-badges { display: none !important; }
+      .hero { padding: 0 0 18px; text-align: left; }
+      .hero h1 { max-width: none; margin: 0; color: #111; font-size: 28px; }
+      .hero h1 span { color: #111; }
+      .hero-copy { max-width: none; margin: 8px 0 0; color: #444; font-size: 12px; }
+      .simulator { padding: 0; }
+      .sim-grid { display: block; }
+      .results-column { position: static; }
+      .card { break-inside: avoid; margin-bottom: 12px; border: 1px solid #ccc; background: #fff; box-shadow: none; }
+      .summary-head, .metric-list, .funnel-summary { background: #fff; color: #111; }
+      .summary-head span, .summary-head h2, .metric-label, .metric-value, .funnel-label, .funnel-label strong, .operational-note, .metric-help { color: #111 !important; }
+      .comparison { color: #444 !important; }
+      .funnel-track { border: 1px solid #aaa; background: #eee; }
+      .funnel-fill { background: #555; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#simulador">Ir al simulador</a>
+
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="brand-dot" aria-hidden="true"></span>THE LOOP</a>
+      <nav class="nav-links" id="mobileNav" aria-label="Navegación principal">
+        <a href="/#servicios">Servicios</a>
+        <a href="/#industrias">Industrias</a>
+        <a href="/#metodo">Método</a>
+        <a href="/blog/">Blog</a>
+        <a href="/#founders">Founders</a>
+        <a href="/calculadora-inversion-ventas.html" aria-current="page">Calculadora</a>
+        <a class="mobile-nav-cta" href="https://calendly.com/the-loop-marketing" target="_blank" rel="noopener">Diagnóstico gratuito →</a>
+      </nav>
+      <a class="nav-cta" href="https://calendly.com/the-loop-marketing" target="_blank" rel="noopener">Diagnóstico gratuito →</a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-controls="mobileNav" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="pageTitle">
+      <div class="wrap">
+        <p class="eyebrow">Herramienta gratuita · The Loop</p>
+        <h1 id="pageTitle">Simula tu inversión, CAC y ROAS <span>antes de escalar.</span></h1>
+        <p class="hero-copy">Proyecta cuántas llamadas, oportunidades y ventas puede producir tu inversión. Diferencia facturación contratada, efectivo cobrado y saldo pendiente con supuestos visibles.</p>
+        <ul class="hero-badges" aria-label="Características">
+          <li class="hero-badge">Cálculos en tiempo real</li>
+          <li class="hero-badge">Sin enviar tus datos</li>
+          <li class="hero-badge">Línea base configurable</li>
+          <li class="hero-badge">Resumen imprimible</li>
+        </ul>
+        <a class="jump-link" href="#simulador">Ir al simulador ↓</a>
+      </div>
+    </section>
+
+    <section class="simulator" id="simulador" aria-label="Simulador de inversión, CAC y ROAS">
+      <div class="wrap sim-grid">
+        <div class="controls-column">
+          <section class="card section-card" aria-labelledby="investmentTitle">
+            <div class="section-head">
+              <div><span class="section-number">Paso 01</span><h2 id="investmentTitle">Origen del volumen</h2><p class="section-description">Elige si quieres calcular llamadas desde la inversión o ingresar un volumen conocido.</p></div>
+            </div>
+
+            <div class="mode-switch" role="radiogroup" aria-label="Modo de cálculo">
+              <div class="mode-option"><input id="modeInvestment" name="mode" type="radio" value="investment" checked><label for="modeInvestment"><strong>Desde la inversión</strong><span>Calcula llamadas usando el costo por llamada agendada.</span></label></div>
+              <div class="mode-option"><input id="modeManual" name="mode" type="radio" value="manual"><label for="modeManual"><strong>Volumen manual</strong><span>Ingresa llamadas de publicidad, orgánico o referidos.</span></label></div>
+            </div>
+
+            <div id="investmentModeFields">
+              <div class="fields">
+                <div class="field"><label for="adSpend">Inversión mensual</label><div class="input-shell"><span class="prefix">$</span><input id="adSpend" type="number" min="0" max="1000000" step="100" inputmode="decimal" value="3000"></div></div>
+                <div class="field"><label for="costPerCall">Costo por llamada agendada</label><div class="input-shell"><span class="prefix">$</span><input id="costPerCall" type="number" min="0" max="100000" step="0.01" inputmode="decimal" value="20.83"></div><p class="error-message" id="costPerCallError" role="alert"></p></div>
+                <div class="field"><label for="workingDays">Días laborables</label><div class="input-shell"><input id="workingDays" type="number" min="1" max="31" step="1" inputmode="numeric" value="20"><span class="suffix">días</span></div></div>
+              </div>
+              <p class="notice">Las llamadas se calculan desde la inversión y el costo por llamada.</p>
+            </div>
+
+            <div id="manualModeFields" hidden>
+              <div class="fields">
+                <div class="field"><label for="manualCalls">Llamadas mensuales</label><div class="input-shell"><input id="manualCalls" type="number" min="0" max="1000000" step="1" inputmode="decimal" value="144"></div></div>
+                <div class="field"><label for="opportunitySource">Origen de oportunidades</label><div class="input-shell"><select id="opportunitySource"><option value="paid">Publicidad pagada</option><option value="organic">Orgánico</option><option value="referrals">Referidos</option><option value="mixed">Mezcla de fuentes</option><option value="other">Otro</option></select></div></div>
+                <div class="field"><label for="manualAdSpend">Inversión atribuible</label><div class="input-shell"><span class="prefix">$</span><input id="manualAdSpend" type="number" min="0" max="1000000" step="100" inputmode="decimal" value="3000"></div><p class="field-help">Solo aplica cuando el origen es publicidad pagada.</p></div>
+              </div>
+              <p class="notice warning" id="attributionWarning" hidden>No atribuimos CAC ni ROAS a publicidad cuando el volumen incluye fuentes orgánicas, referidos u otras fuentes.</p>
+            </div>
+          </section>
+
+          <section class="card section-card" aria-labelledby="funnelTitle">
+            <div class="section-head"><div><span class="section-number">Paso 02</span><h2 id="funnelTitle">Conversión del embudo</h2><p class="section-description">Usamos valores decimales entre etapas para evitar que el redondeo infle o reduzca el resultado.</p></div></div>
+            <div class="fields">
+              <div class="field"><label for="qualificationRate">Tasa de calificación</label><div class="input-shell"><input id="qualificationRate" type="number" min="0" max="100" step="0.1" inputmode="decimal" value="11"><span class="suffix">%</span></div></div>
+              <div class="field"><label for="attendanceRate">Tasa de asistencia</label><div class="input-shell"><input id="attendanceRate" type="number" min="0" max="100" step="0.1" inputmode="decimal" value="75"><span class="suffix">%</span></div></div>
+              <div class="field"><label for="closeRate">Tasa de cierre</label><div class="input-shell"><input id="closeRate" type="number" min="0" max="100" step="0.1" inputmode="decimal" value="25"><span class="suffix">%</span></div></div>
+            </div>
+          </section>
+
+          <section class="card section-card" aria-labelledby="programsTitle">
+            <div class="section-head"><div><span class="section-number">Paso 03</span><h2 id="programsTitle">Mix de productos o programas</h2><p class="section-description">El ticket promedio se pondera según el porcentaje de ventas esperado para cada oferta.</p></div></div>
+            <div class="program-list" id="programList"></div>
+            <div class="program-actions"><button class="button" id="addProgram" type="button">Añadir programa</button><button class="button" id="normalizeMix" type="button">Ajustar mix a 100%</button></div>
+            <p class="mix-status valid" id="mixStatus" role="status">Mix completo: 100%.</p>
+          </section>
+
+          <section class="card section-card" aria-labelledby="collectionTitle">
+            <div class="section-head"><div><span class="section-number">Paso 04</span><h2 id="collectionTitle">Facturación y cobranza</h2><p class="section-description">Separamos el valor contratado del dinero que realmente entra durante el período seleccionado.</p></div></div>
+            <div class="fields">
+              <div class="field"><label for="upfrontRate">Cobro inicial</label><div class="input-shell"><input id="upfrontRate" type="number" min="0" max="100" step="0.1" inputmode="decimal" value="50"><span class="suffix">%</span></div></div>
+              <div class="field"><label for="collectionRate">Cuotas cobradas</label><div class="input-shell"><input id="collectionRate" type="number" min="0" max="100" step="0.1" inputmode="decimal" value="80"><span class="suffix">%</span></div></div>
+              <div class="field"><label for="collectionPeriod">Período de cobranza</label><div class="input-shell"><select id="collectionPeriod"><option value="1">1 mes</option><option value="2">2 meses</option><option value="3" selected>3 meses</option><option value="6">6 meses</option><option value="12">12 meses</option></select></div></div>
+            </div>
+          </section>
+
+          <section class="card section-card" aria-labelledby="baselineTitle">
+            <div class="section-head"><div><span class="section-number">Comparación</span><h2 id="baselineTitle">Línea base configurable</h2><p class="section-description">Guarda un escenario real y compara futuras mejoras sin utilizar referencias ficticias.</p></div></div>
+            <div class="baseline-state" id="baselineState"><span>Guarda una línea base para comparar.</span></div>
+            <div class="baseline-actions"><button class="button" id="saveBaseline" type="button">Guardar como línea base</button><button class="button" id="loadBaseline" type="button" disabled>Cargar línea base</button><button class="button danger" id="deleteBaseline" type="button" disabled>Eliminar línea base</button></div>
+          </section>
+        </div>
+
+        <aside class="results-column" aria-label="Resultados del escenario">
+          <section class="card summary-card" aria-labelledby="summaryTitle" aria-live="polite" aria-atomic="false">
+            <div class="summary-head"><span>Resultados estimados</span><h2 id="summaryTitle">Tu escenario</h2></div>
+            <div class="metric-list">
+              <div class="metric"><span class="metric-label">Facturación contratada mensual</span><strong class="metric-value primary" id="contractedRevenue">$0,00</strong><p class="metric-help">Valor total de las ventas esperadas. No significa que todo se cobre inmediatamente.</p><span class="comparison" id="contractedRevenueComparison"></span></div>
+              <div class="metric"><span class="metric-label">Efectivo inicial</span><strong class="metric-value" id="upfrontCash">$0,00</strong><p class="metric-help">Dinero cobrado al momento del cierre.</p></div>
+              <div class="metric"><span class="metric-label">Efectivo de cuotas</span><strong class="metric-value" id="installmentCash">$0,00</strong><p class="metric-help" id="installmentHelp">Cobro estimado del saldo financiado dentro de 3 meses.</p></div>
+              <div class="metric"><span class="metric-label">Efectivo total</span><strong class="metric-value" id="totalCash">$0,00</strong><span class="comparison" id="totalCashComparison"></span></div>
+              <div class="metric"><span class="metric-label">Saldo pendiente</span><strong class="metric-value" id="outstandingBalance">$0,00</strong><p class="metric-help">Facturación todavía no convertida en efectivo.</p></div>
+              <div class="metric"><span class="metric-label">Ticket promedio ponderado</span><strong class="metric-value" id="weightedAov">$0,00</strong></div>
+              <div class="metric"><span class="metric-label">CAC</span><strong class="metric-value" id="cac">No aplica</strong><p class="metric-help">Inversión ÷ ventas esperadas.</p><span class="comparison" id="cacComparison"></span></div>
+              <div class="metric"><span class="metric-label">ROAS facturado</span><strong class="metric-value" id="billingRoas">No aplica</strong><p class="metric-help">Facturación contratada ÷ inversión.</p></div>
+              <div class="metric"><span class="metric-label">ROAS efectivo</span><strong class="metric-value" id="cashRoas">No aplica</strong><p class="metric-help">Efectivo total estimado ÷ inversión.</p><span class="comparison" id="cashRoasComparison"></span></div>
+              <div class="metric"><span class="metric-label">Facturación anual proyectada</span><strong class="metric-value" id="annualRevenue">$0,00</strong><p class="metric-help">Asume 12 meses con la misma inversión, costos, precios y tasas. No es una garantía.</p></div>
+            </div>
+          </section>
+
+          <section class="card funnel-summary" aria-labelledby="funnelSummaryTitle">
+            <h2 id="funnelSummaryTitle">Embudo estimado</h2>
+            <div class="funnel-step"><div class="funnel-label"><span>Llamadas</span><strong id="callsValue">0,00</strong></div><div class="funnel-track"><div class="funnel-fill" id="callsBar" style="--width:100%"></div></div></div>
+            <div class="funnel-step"><div class="funnel-label"><span>Calificados</span><strong id="qualifiedValue">0,00</strong></div><div class="funnel-track"><div class="funnel-fill" id="qualifiedBar" style="--width:0%"></div></div></div>
+            <div class="funnel-step"><div class="funnel-label"><span>Asistencias</span><strong id="attendedValue">0,00</strong></div><div class="funnel-track"><div class="funnel-fill" id="attendedBar" style="--width:0%"></div></div></div>
+            <div class="funnel-step"><div class="funnel-label"><span>Ventas esperadas</span><strong id="salesValue">0,00</strong></div><div class="funnel-track"><div class="funnel-fill" id="salesBar" style="--width:0%"></div></div></div>
+            <p class="operational-note" id="operationalSales">Aproximadamente 0 cierres.</p>
+            <p class="operational-note" id="callsPerDay">0,00 llamadas por día laborable.</p>
+          </section>
+
+          <div class="actions-row"><button class="button" id="shareSummary" type="button">Compartir resumen</button><button class="button" id="printSummary" type="button">Guardar como PDF</button><button class="button danger" id="resetSimulator" type="button">Restablecer</button></div>
+          <p class="status-message" id="statusMessage" role="status" aria-live="polite"></p>
+          <p class="privacy-note">Tus valores y tu línea base se guardan únicamente en este navegador mediante almacenamiento local. No se envían a The Loop.</p>
+
+          <section class="card cta-card">
+            <h2>Convierte la proyección en un plan.</h2>
+            <p>Revisamos inversión, atribución, CAC, ROAS y los puntos donde el embudo puede estar perdiendo ventas.</p>
+            <a class="cta-primary" id="diagnosisCta" href="https://calendly.com/the-loop-marketing" target="_blank" rel="noopener">Revisar mi escenario con The Loop →</a>
+          </section>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-brand">THE LOOP</div>
+      <nav class="footer-links" aria-label="Navegación del pie"><a href="/">Inicio</a><a href="/#servicios">Servicios</a><a href="/#industrias">Industrias</a><a href="/blog/">Blog</a><a href="/calculadora-inversion-ventas.html" aria-current="page">Calculadora</a><a href="https://calendly.com/the-loop-marketing" target="_blank" rel="noopener">Diagnóstico gratuito</a></nav>
+      <p class="footer-copy">© 2026 The Loop Agencia · Growth Hacking &amp; Performance · Guayaquil / Cuenca / Ecuador</p>
+    </div>
+  </footer>
+
+  <script>
+    "use strict";
+
+    const STORAGE_KEYS = {
+      state: "the-loop-simulator-state-v3",
+      baseline: "the-loop-simulator-baseline-v3"
+    };
+
+    const DEFAULT_STATE = Object.freeze({
+      mode: "investment",
+      adSpend: 3000,
+      costPerCall: 20.83,
+      workingDays: 20,
+      manualCalls: 144,
+      opportunitySource: "paid",
+      manualAdSpend: 3000,
+      qualificationRate: 11,
+      attendanceRate: 75,
+      closeRate: 25,
+      programs: [{ id: "program-main", name: "Programa principal", price: 2000, mix: 100 }],
+      upfrontRate: 50,
+      collectionRate: 80,
+      collectionPeriod: 3
+    });
+
+    const $ = (id) => document.getElementById(id);
+    const clone = (value) => JSON.parse(JSON.stringify(value));
+    const clamp = (value, min, max) => Math.min(Math.max(Number.isFinite(Number(value)) ? Number(value) : min, min), max);
+    const round = (value, decimals = 2) => {
+      const factor = 10 ** decimals;
+      return Math.round((value + Number.EPSILON) * factor) / factor;
+    };
+    const formatNumber = (value, decimals = 2) => Number.isFinite(value)
+      ? new Intl.NumberFormat("es-EC", { minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(value)
+      : "—";
+    const formatCurrency = (value) => Number.isFinite(value) ? `$${formatNumber(value, 2)}` : "—";
+    const formatRoas = (value) => Number.isFinite(value) ? `${formatNumber(value, 2)}x` : "No aplica";
+    const formatMetric = (value, type) => type === "currency" ? formatCurrency(value) : type === "roas" ? formatRoas(value) : formatNumber(value, 2);
+    const uid = () => typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : `program-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+    const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" })[character]);
+
+    let programs = clone(DEFAULT_STATE.programs);
+    let baseline = null;
+    let latest = null;
+    let startedTracked = false;
+    let completedTracked = false;
+
+    function safeStorageGet(key) {
+      try { return localStorage.getItem(key); }
+      catch (error) { return null; }
+    }
+
+    function safeStorageSet(key, value) {
+      try { localStorage.setItem(key, value); return true; }
+      catch (error) { setStatus("El navegador bloqueó el almacenamiento local; puedes seguir usando el simulador.", true); return false; }
+    }
+
+    function safeStorageRemove(key) {
+      try { localStorage.removeItem(key); return true; }
+      catch (error) { setStatus("No se pudo modificar el almacenamiento local.", true); return false; }
+    }
+
+    function setStatus(message, isError = false) {
+      const element = $("statusMessage");
+      element.textContent = message;
+      element.style.color = isError ? "var(--danger)" : "var(--success)";
+    }
+
+    function spendRange(value) {
+      if (!value) return "0";
+      if (value < 1000) return "1-999";
+      if (value < 3000) return "1000-2999";
+      if (value < 10000) return "3000-9999";
+      return "10000+";
+    }
+
+    function roasRange(value) {
+      if (!Number.isFinite(value)) return "not_applicable";
+      if (value < 1) return "under_1";
+      if (value < 2) return "1-1.99";
+      if (value < 4) return "2-3.99";
+      return "4+";
+    }
+
+    function trackCustom(eventName, data = {}) {
+      if (typeof window.fbq === "function") window.fbq("trackCustom", eventName, data);
+    }
+
+    function collectState() {
+      const mode = document.querySelector('input[name="mode"]:checked').value;
+      return {
+        mode,
+        adSpend: clamp($("adSpend").value, 0, 1000000),
+        costPerCall: clamp($("costPerCall").value, 0, 100000),
+        workingDays: clamp($("workingDays").value, 1, 31),
+        manualCalls: clamp($("manualCalls").value, 0, 1000000),
+        opportunitySource: $("opportunitySource").value,
+        manualAdSpend: clamp($("manualAdSpend").value, 0, 1000000),
+        qualificationRate: clamp($("qualificationRate").value, 0, 100),
+        attendanceRate: clamp($("attendanceRate").value, 0, 100),
+        closeRate: clamp($("closeRate").value, 0, 100),
+        programs: programs.map((program) => ({ ...program, price: Math.max(0, Number(program.price) || 0), mix: Math.max(0, Number(program.mix) || 0) })),
+        upfrontRate: clamp($("upfrontRate").value, 0, 100),
+        collectionRate: clamp($("collectionRate").value, 0, 100),
+        collectionPeriod: Number($("collectionPeriod").value)
+      };
+    }
+
+    function calculate(state) {
+      const costError = state.mode === "investment" && state.adSpend > 0 && state.costPerCall <= 0;
+      const calls = state.mode === "investment"
+        ? (!costError && state.adSpend > 0 && state.costPerCall > 0 ? state.adSpend / state.costPerCall : 0)
+        : state.manualCalls;
+      const adSpend = state.mode === "investment" ? state.adSpend : state.manualAdSpend;
+      const attributionApplicable = state.mode === "investment" || state.opportunitySource === "paid";
+      const qualified = calls * (state.qualificationRate / 100);
+      const attended = qualified * (state.attendanceRate / 100);
+      const expectedSales = attended * (state.closeRate / 100);
+      const mixTotal = state.programs.reduce((total, program) => total + program.mix, 0);
+      const mixValid = Math.abs(mixTotal - 100) <= 0.05;
+      const pricesValid = state.programs.every((program) => program.mix <= 0 || program.price > 0);
+      const financialValid = mixValid && pricesValid && !costError;
+      const weightedAov = financialValid ? state.programs.reduce((total, program) => total + program.price * (program.mix / 100), 0) : Number.NaN;
+      const contractedRevenue = financialValid ? expectedSales * weightedAov : Number.NaN;
+      const upfrontCash = financialValid ? contractedRevenue * (state.upfrontRate / 100) : Number.NaN;
+      const financedBalance = financialValid ? Math.max(0, contractedRevenue - upfrontCash) : Number.NaN;
+      const installmentCash = financialValid ? financedBalance * (state.collectionRate / 100) : Number.NaN;
+      const totalCash = financialValid ? upfrontCash + installmentCash : Number.NaN;
+      const outstandingBalance = financialValid ? Math.max(0, contractedRevenue - totalCash) : Number.NaN;
+      const attributionValid = attributionApplicable && adSpend > 0;
+      const cac = financialValid && attributionValid && expectedSales > 0 ? adSpend / expectedSales : Number.NaN;
+      const billingRoas = financialValid && attributionValid ? contractedRevenue / adSpend : Number.NaN;
+      const cashRoas = financialValid && attributionValid ? totalCash / adSpend : Number.NaN;
+      return {
+        costError, calls, adSpend, attributionApplicable, qualified, attended, expectedSales,
+        mixTotal, mixValid, pricesValid, financialValid, weightedAov, contractedRevenue,
+        upfrontCash, financedBalance, installmentCash, totalCash, outstandingBalance,
+        cac, billingRoas, cashRoas,
+        annualRevenue: financialValid ? contractedRevenue * 12 : Number.NaN
+      };
+    }
+
+    function programTemplate(program, index) {
+      return `<div class="program-row" data-program-id="${escapeHtml(program.id)}">
+        <div class="field"><label for="programName${index}">Nombre</label><div class="input-shell"><input class="program-name" id="programName${index}" type="text" maxlength="60" value="${escapeHtml(program.name)}"></div></div>
+        <div class="field"><label for="programPrice${index}">Precio</label><div class="input-shell"><span class="prefix">$</span><input class="program-price" id="programPrice${index}" type="number" min="0" max="10000000" step="50" inputmode="decimal" value="${program.price}"></div></div>
+        <div class="field"><label for="programMix${index}">Mix</label><div class="input-shell"><input class="program-mix" id="programMix${index}" type="number" min="0" max="100" step="0.1" inputmode="decimal" value="${round(program.mix, 2)}"><span class="suffix">%</span></div></div>
+        <button class="delete-program" type="button" aria-label="Eliminar ${escapeHtml(program.name || `programa ${index + 1}`)}">×</button>
+      </div>`;
+    }
+
+    function renderPrograms() {
+      $("programList").innerHTML = programs.map(programTemplate).join("");
+    }
+
+    function normalizePrograms() {
+      if (!programs.length) programs = clone(DEFAULT_STATE.programs);
+      const total = programs.reduce((sum, program) => sum + Math.max(0, Number(program.mix) || 0), 0);
+      if (total <= 0) {
+        const even = 100 / programs.length;
+        programs = programs.map((program, index) => ({ ...program, mix: index === programs.length - 1 ? 100 - even * (programs.length - 1) : even }));
+      } else {
+        let used = 0;
+        programs = programs.map((program, index) => {
+          const mix = index === programs.length - 1 ? 100 - used : round((Math.max(0, Number(program.mix) || 0) / total) * 100, 2);
+          used += mix;
+          return { ...program, mix };
+        });
+      }
+      renderPrograms();
+      recalculate();
+    }
+
+    function updateMode(state) {
+      const manual = state.mode === "manual";
+      $("investmentModeFields").hidden = manual;
+      $("manualModeFields").hidden = !manual;
+      $("attributionWarning").hidden = !(manual && state.opportunitySource !== "paid");
+      $("manualAdSpend").disabled = manual && state.opportunitySource !== "paid";
+    }
+
+    function updateBar(id, value, maximum) {
+      const percentage = maximum > 0 ? Math.min(Math.max((value / maximum) * 100, 0), 100) : 0;
+      $(id).style.setProperty("--width", `${percentage}%`);
+    }
+
+    function setComparison(id, current, baselineValue, improvementDirection, type) {
+      const element = $(id);
+      element.className = "comparison";
+      if (!Number.isFinite(current) || !Number.isFinite(baselineValue) || baselineValue === 0) { element.textContent = ""; return; }
+      const difference = current - baselineValue;
+      const percentage = (difference / baselineValue) * 100;
+      if (Math.abs(difference) < 0.0001) { element.textContent = "Sin cambios vs línea base."; return; }
+      const good = improvementDirection === "down" ? difference < 0 : difference > 0;
+      element.classList.add(good ? "good" : "bad");
+      const sign = difference > 0 ? "+" : "";
+      element.textContent = `${sign}${formatNumber(percentage, 1)}% vs línea base · ${formatMetric(current, type)}`;
+    }
+
+    function renderBaselineComparisons(metrics) {
+      if (!baseline || !baseline.metrics) {
+        ["contractedRevenueComparison", "totalCashComparison", "cacComparison", "cashRoasComparison"].forEach((id) => $(id).textContent = "");
+        return;
+      }
+      setComparison("contractedRevenueComparison", metrics.contractedRevenue, baseline.metrics.contractedRevenue, "up", "currency");
+      setComparison("totalCashComparison", metrics.totalCash, baseline.metrics.totalCash, "up", "currency");
+      setComparison("cacComparison", metrics.cac, baseline.metrics.cac, "down", "currency");
+      setComparison("cashRoasComparison", metrics.cashRoas, baseline.metrics.cashRoas, "up", "roas");
+    }
+
+    function renderBaselineState() {
+      const hasBaseline = Boolean(baseline && baseline.state && baseline.metrics);
+      $("loadBaseline").disabled = !hasBaseline;
+      $("deleteBaseline").disabled = !hasBaseline;
+      $("saveBaseline").textContent = hasBaseline ? "Actualizar línea base" : "Guardar como línea base";
+      $("baselineState").innerHTML = hasBaseline
+        ? `<span>Línea base guardada: <span class="baseline-date">${escapeHtml(new Date(baseline.date).toLocaleString("es-EC"))}</span></span>`
+        : "<span>Guarda una línea base para comparar.</span>";
+    }
+
+    function recalculate(options = {}) {
+      const state = collectState();
+      updateMode(state);
+      const metrics = calculate(state);
+      latest = { state, metrics };
+      $("costPerCallError").textContent = metrics.costError ? "Ingresa un costo por llamada mayor que $0 para calcular el volumen." : "";
+
+      const mixDifference = metrics.mixTotal - 100;
+      const mixStatus = $("mixStatus");
+      mixStatus.className = `mix-status ${metrics.mixValid && metrics.pricesValid ? "valid" : "invalid"}`;
+      if (!metrics.mixValid) mixStatus.textContent = mixDifference < 0 ? `El mix suma ${formatNumber(metrics.mixTotal, 2)}%. Faltan ${formatNumber(Math.abs(mixDifference), 2)} puntos.` : `El mix suma ${formatNumber(metrics.mixTotal, 2)}%. Excede por ${formatNumber(mixDifference, 2)} puntos.`;
+      else if (!metrics.pricesValid) mixStatus.textContent = "Todo programa con participación debe tener un precio mayor que $0.";
+      else mixStatus.textContent = "Mix completo: 100%.";
+
+      $("callsValue").textContent = formatNumber(metrics.calls, 2);
+      $("qualifiedValue").textContent = formatNumber(metrics.qualified, 2);
+      $("attendedValue").textContent = formatNumber(metrics.attended, 2);
+      $("salesValue").textContent = formatNumber(metrics.expectedSales, 2);
+      $("operationalSales").textContent = `${formatNumber(metrics.expectedSales, 2)} ventas esperadas · Aproximadamente ${Math.round(metrics.expectedSales)} cierres.`;
+      $("callsPerDay").textContent = `${formatNumber(metrics.calls / state.workingDays, 2)} llamadas por día laborable.`;
+      updateBar("callsBar", metrics.calls, metrics.calls);
+      updateBar("qualifiedBar", metrics.qualified, metrics.calls);
+      updateBar("attendedBar", metrics.attended, metrics.calls);
+      updateBar("salesBar", metrics.expectedSales, metrics.calls);
+
+      $("weightedAov").textContent = formatCurrency(metrics.weightedAov);
+      $("contractedRevenue").textContent = formatCurrency(metrics.contractedRevenue);
+      $("upfrontCash").textContent = formatCurrency(metrics.upfrontCash);
+      $("installmentCash").textContent = formatCurrency(metrics.installmentCash);
+      $("installmentHelp").textContent = `Cobro estimado del saldo financiado dentro de ${state.collectionPeriod} ${state.collectionPeriod === 1 ? "mes" : "meses"}.`;
+      $("totalCash").textContent = formatCurrency(metrics.totalCash);
+      $("outstandingBalance").textContent = formatCurrency(metrics.outstandingBalance);
+      $("cac").textContent = Number.isFinite(metrics.cac) ? formatCurrency(metrics.cac) : "No aplica";
+      $("billingRoas").textContent = formatRoas(metrics.billingRoas);
+      $("cashRoas").textContent = formatRoas(metrics.cashRoas);
+      $("annualRevenue").textContent = formatCurrency(metrics.annualRevenue);
+      renderBaselineComparisons(metrics);
+
+      if (!options.skipSave) safeStorageSet(STORAGE_KEYS.state, JSON.stringify(state));
+      if (!options.skipTracking && !completedTracked && metrics.financialValid && metrics.calls > 0 && metrics.expectedSales > 0) {
+        completedTracked = true;
+        trackCustom("SimulatorCompleted", { spend_range: spendRange(metrics.adSpend), roas_range: roasRange(metrics.cashRoas), volume_mode: state.mode, attribution: metrics.attributionApplicable ? "paid" : "mixed_or_other" });
+      }
+      return { state, metrics };
+    }
+
+    function applyState(state, options = {}) {
+      const merged = { ...clone(DEFAULT_STATE), ...state };
+      $(merged.mode === "manual" ? "modeManual" : "modeInvestment").checked = true;
+      $("adSpend").value = merged.adSpend;
+      $("costPerCall").value = merged.costPerCall;
+      $("workingDays").value = merged.workingDays;
+      $("manualCalls").value = merged.manualCalls;
+      $("opportunitySource").value = merged.opportunitySource;
+      $("manualAdSpend").value = merged.manualAdSpend;
+      $("qualificationRate").value = merged.qualificationRate;
+      $("attendanceRate").value = merged.attendanceRate;
+      $("closeRate").value = merged.closeRate;
+      $("upfrontRate").value = merged.upfrontRate;
+      $("collectionRate").value = merged.collectionRate;
+      $("collectionPeriod").value = String(merged.collectionPeriod);
+      programs = Array.isArray(merged.programs) && merged.programs.length ? merged.programs.map((program) => ({ id: program.id || uid(), name: String(program.name || "Programa"), price: Math.max(0, Number(program.price) || 0), mix: Math.max(0, Number(program.mix) || 0) })) : clone(DEFAULT_STATE.programs);
+      renderPrograms();
+      recalculate(options);
+    }
+
+    function loadInitialState() {
+      const savedState = safeStorageGet(STORAGE_KEYS.state);
+      const savedBaseline = safeStorageGet(STORAGE_KEYS.baseline);
+      if (savedBaseline) {
+        try { baseline = JSON.parse(savedBaseline); }
+        catch (error) { baseline = null; }
+      }
+      renderBaselineState();
+      if (savedState) {
+        try { applyState(JSON.parse(savedState), { skipTracking: true }); return; }
+        catch (error) { safeStorageRemove(STORAGE_KEYS.state); }
+      }
+      applyState(clone(DEFAULT_STATE), { skipTracking: true });
+    }
+
+    function shareText() {
+      const { state, metrics } = latest;
+      return [
+        "Simulador de inversión, CAC y ROAS · The Loop",
+        `Inversión: ${formatCurrency(metrics.adSpend)}`,
+        `Llamadas: ${formatNumber(metrics.calls, 2)}`,
+        `Ventas esperadas: ${formatNumber(metrics.expectedSales, 2)}`,
+        `Ticket promedio: ${formatCurrency(metrics.weightedAov)}`,
+        `Facturación contratada: ${formatCurrency(metrics.contractedRevenue)}`,
+        `Efectivo inicial: ${formatCurrency(metrics.upfrontCash)}`,
+        `Efectivo de cuotas: ${formatCurrency(metrics.installmentCash)}`,
+        `Efectivo total: ${formatCurrency(metrics.totalCash)}`,
+        `Saldo pendiente: ${formatCurrency(metrics.outstandingBalance)}`,
+        `CAC: ${Number.isFinite(metrics.cac) ? formatCurrency(metrics.cac) : "No aplica"}`,
+        `ROAS efectivo: ${formatRoas(metrics.cashRoas)}`,
+        window.location.href.split("#")[0]
+      ].join("\n");
+    }
+
+    async function shareSummary() {
+      const text = shareText();
+      let method = "legacy_copy";
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: "Simulador The Loop", text, url: window.location.href.split("#")[0] });
+          method = "web_share";
+          setStatus("Resumen compartido.");
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          method = "clipboard";
+          setStatus("Resumen copiado al portapapeles.");
+        } else {
+          const area = document.createElement("textarea");
+          area.value = text;
+          area.style.position = "fixed";
+          area.style.opacity = "0";
+          document.body.appendChild(area);
+          area.select();
+          document.execCommand("copy");
+          area.remove();
+          setStatus("Resumen copiado al portapapeles.");
+        }
+        trackCustom("SimulatorSummaryShared", { share_method: method });
+      } catch (error) {
+        if (error && error.name !== "AbortError") setStatus("No se pudo compartir el resumen.", true);
+      }
+    }
+
+    function saveBaseline() {
+      const result = recalculate({ skipTracking: true });
+      if (!result.metrics.financialValid) { setStatus("Corrige el mix o los precios antes de guardar la línea base.", true); return; }
+      baseline = { date: new Date().toISOString(), state: clone(result.state), metrics: { contractedRevenue: result.metrics.contractedRevenue, totalCash: result.metrics.totalCash, cac: result.metrics.cac, cashRoas: result.metrics.cashRoas } };
+      safeStorageSet(STORAGE_KEYS.baseline, JSON.stringify(baseline));
+      renderBaselineState();
+      renderBaselineComparisons(result.metrics);
+      trackCustom("SimulatorBaselineSaved");
+      setStatus("Línea base guardada.");
+    }
+
+    function loadBaseline() {
+      if (!baseline || !baseline.state) return;
+      applyState(clone(baseline.state));
+      trackCustom("SimulatorBaselineLoaded");
+      setStatus("Línea base cargada.");
+    }
+
+    function deleteBaseline() {
+      if (!baseline) return;
+      baseline = null;
+      safeStorageRemove(STORAGE_KEYS.baseline);
+      renderBaselineState();
+      renderBaselineComparisons(latest.metrics);
+      trackCustom("SimulatorBaselineDeleted");
+      setStatus("Línea base eliminada.");
+    }
+
+    document.querySelectorAll('input[name="mode"]').forEach((input) => input.addEventListener("change", recalculate));
+    document.querySelectorAll("#investmentModeFields input, #manualModeFields input, #manualModeFields select, #funnelTitle ~ .fields input, #collectionTitle ~ .fields input, #collectionTitle ~ .fields select").forEach((input) => input.addEventListener("input", recalculate));
+    ["qualificationRate", "attendanceRate", "closeRate", "upfrontRate", "collectionRate", "collectionPeriod"].forEach((id) => $(id).addEventListener("input", recalculate));
+    $("opportunitySource").addEventListener("change", recalculate);
+
+    $("programList").addEventListener("input", (event) => {
+      const row = event.target.closest(".program-row");
+      if (!row) return;
+      const program = programs.find((item) => item.id === row.dataset.programId);
+      if (!program) return;
+      if (event.target.classList.contains("program-name")) program.name = event.target.value;
+      if (event.target.classList.contains("program-price")) program.price = Math.max(0, Number(event.target.value) || 0);
+      if (event.target.classList.contains("program-mix")) program.mix = Math.max(0, Number(event.target.value) || 0);
+      recalculate();
+    });
+
+    $("programList").addEventListener("click", (event) => {
+      const button = event.target.closest(".delete-program");
+      if (!button) return;
+      const row = button.closest(".program-row");
+      programs = programs.filter((program) => program.id !== row.dataset.programId);
+      if (!programs.length) programs = clone(DEFAULT_STATE.programs);
+      normalizePrograms();
+    });
+
+    $("addProgram").addEventListener("click", () => {
+      programs = programs.map((program) => ({ ...program, mix: program.mix * 0.8 }));
+      programs.push({ id: uid(), name: `Programa ${programs.length + 1}`, price: 1000, mix: 20 });
+      normalizePrograms();
+    });
+    $("normalizeMix").addEventListener("click", normalizePrograms);
+    $("saveBaseline").addEventListener("click", saveBaseline);
+    $("loadBaseline").addEventListener("click", loadBaseline);
+    $("deleteBaseline").addEventListener("click", deleteBaseline);
+    $("shareSummary").addEventListener("click", shareSummary);
+    $("printSummary").addEventListener("click", () => { trackCustom("SimulatorPdfRequested"); window.print(); });
+    $("resetSimulator").addEventListener("click", () => { safeStorageRemove(STORAGE_KEYS.state); applyState(clone(DEFAULT_STATE)); trackCustom("SimulatorReset"); setStatus("Escenario restablecido. La línea base se conservó."); });
+    $("diagnosisCta").addEventListener("click", () => trackCustom("SimulatorDiagnosisClick", { spend_range: spendRange(latest.metrics.adSpend), roas_range: roasRange(latest.metrics.cashRoas), volume_mode: latest.state.mode, attribution: latest.metrics.attributionApplicable ? "paid" : "mixed_or_other" }));
+
+    document.addEventListener("input", (event) => {
+      if (!startedTracked && event.target.matches("input, select")) {
+        startedTracked = true;
+        trackCustom("SimulatorStarted", { volume_mode: collectState().mode });
+      }
+    }, { passive: true });
+
+    const menuToggle = $("menuToggle");
+    const mobileNav = $("mobileNav");
+    function closeMenu() { menuToggle.setAttribute("aria-expanded", "false"); menuToggle.setAttribute("aria-label", "Abrir menú"); mobileNav.classList.remove("open"); document.body.classList.remove("menu-open"); }
+    menuToggle.addEventListener("click", () => { const open = menuToggle.getAttribute("aria-expanded") === "true"; menuToggle.setAttribute("aria-expanded", String(!open)); menuToggle.setAttribute("aria-label", open ? "Abrir menú" : "Cerrar menú"); mobileNav.classList.toggle("open", !open); document.body.classList.toggle("menu-open", !open); });
+    mobileNav.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
+    window.addEventListener("resize", () => { if (window.innerWidth > 960) closeMenu(); });
+    document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeMenu(); });
+
+    loadInitialState();
+  </script>
+
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init','971562265434427');
+    fbq('track','PageView');
+    fbq('trackCustom','SimulatorViewed');
+  </script>
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=971562265434427&amp;ev=PageView&amp;noscript=1" alt=""></noscript>
+</body>
+</html>
