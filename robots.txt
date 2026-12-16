@@ -7,4 +7,10 @@ Disallow: /gracias.html
 Disallow: /upsell.html
 Disallow: /TheLoop-diagnostico-web-sales.html
 
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /gracias.html
+Disallow: /upsell.html
+Disallow: /TheLoop-diagnostico-web-sales.html
+
 Sitemap: https://the-loop.site/sitemap.xml
