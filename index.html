@@ -396,6 +396,17 @@ section[id]{scroll-margin-top:70px}
 .people h3{display:inline-block;font-size:19px;margin:20px 12px 0 0}
 .people strong{font-size:13px;color:var(--lime);display:inline-block}
 @media(max-width:800px){.people{grid-template-columns:1fr;gap:26px}}
+
+.loop-art{width:100%;height:auto;display:block;mask-image:radial-gradient(ellipse 68% 68%,black 70%,transparent)}
+.loop-pair{max-width:770px;margin:0 auto 52px}
+.loop-pair figcaption{display:grid;grid-template-columns:1fr 1fr;text-align:center;line-height:1.5;color:#c5c8d2}
+.loop-pair figcaption div{padding:0 8%;font-size:clamp(14px,1.4vw,16px)}
+.loop-pair strong{display:block;font:700 clamp(18px,2vw,24px)/1.15 'Space Grotesk',sans-serif;color:white;margin:0 0 10px}
+.loop-pair div+div{border-left:1px solid #39334d}
+.loop-pair div+div strong{color:var(--lime)}
+#metodo .shead{margin-bottom:0}
+#metodo .loop-art{max-width:765px;margin:20px auto 30px}
+@media(max-width:760px){.loop-pair{margin:0 auto 24px}.loop-pair figcaption div{padding:0 5%}.loop-pair .loop-art,#metodo .loop-art{width:108%;max-width:none;margin-left:-4%}.loop-pair strong{font-size:16px}.loop-pair figcaption div{font-size:14px}}
 </style></head>
 <body>
 
@@ -438,6 +449,11 @@ section[id]{scroll-margin-top:70px}
 <p>Por ejemplo, si tus clientes compran café cada mes, podemos probar un recordatorio de reposición con quienes aceptaron recibirlo. Comparamos cuántos vuelven a comprar con y sin el mensaje. Así sabemos si conviene automatizarlo.</p>
 <a href="/blog/que-es-growth-hacking/">Conoce el método paso a paso →</a></div>
 </section>
+<div class="wrap">
+<figure class="loop-pair">
+<img class="loop-art" src="/assets/ventas.webp" width="1774" height="887" loading="lazy" decoding="async" alt="Un celular con reacciones en redes sociales y un embudo que conecta los mensajes con una venta.">
+<figcaption><div><strong>Una publicación</strong>¿Cuántas personas reaccionaron al anuncio?</div><div><strong>El enfoque de The Loop</strong>¿Cuántas pidieron una cotización, compraron y volvieron?</div></figcaption>
+</figure></div>
 <section class="proof" id="resultados">
 <div class="wrap"><div class="loop-demo">
 <div><span class="eyebrow">Del mensaje al cierre</span>
@@ -503,6 +519,7 @@ section[id]{scroll-margin-top:70px}
 <h2>Cómo decidimos qué cambiar</h2><p class="sub">Si las cotizaciones se quedan sin respuesta, así trabajaríamos con tu equipo.</p>
 
     </div>
+<img class="loop-art" src="/assets/metodo.webp" width="1774" height="887" loading="lazy" decoding="async" alt="El equipo de The Loop construye un ciclo de cuatro etapas para medir, probar, comparar y ampliar las mejoras.">
 <div class="mflow"><div class="mstep reveal"><div class="mn">1</div><h3>Medir</h3><p>Contamos cuántas propuestas reciben seguimiento y cuántas terminan en venta.</p></div><div class="mstep reveal"><div class="mn">2</div><h3>Probar</h3><p>Asignamos un responsable y una fecha de contacto a cada propuesta.</p></div><div class="mstep reveal"><div class="mn">3</div><h3>Comparar</h3><p>Revisamos si cambia la proporción de cierres entre grupos similares.</p></div><div class="mstep reveal"><div class="mn">4</div><h3>Ampliar</h3><p>Si la mejora se sostiene, aplicamos el proceso a otros canales.</p></div></div>
   </div>
 </section>
