@@ -27,22 +27,28 @@
   const root = host.attachShadow({mode:'open'});
   root.innerHTML = `
     <style>
-      :host{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));z-index:999;font:15px/1.4 Inter,system-ui,sans-serif;color:#fff;text-align:left}
+      :host{position:fixed;right:env(safe-area-inset-right,0px);bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:999;font:15px/1.4 Inter,system-ui,sans-serif;color:#fff;text-align:left}
       *{box-sizing:border-box}
       button,a{font:inherit;cursor:pointer;color:inherit;border:0}
-      button{display:flex;align-items:center;gap:9px;margin-left:auto;background:#b6ff3b;color:#090913;font-weight:750;padding:13px 18px;border-radius:40px;box-shadow:0 5px 24px #0005}
-      section{position:absolute;right:0;bottom:64px;width:min(334px,calc(100vw - 30px));max-height:calc(100dvh - 100px - env(safe-area-inset-bottom));overflow:auto;background:linear-gradient(145deg,#301956,#101018 58%);border:1px solid #695389;border-radius:22px;box-shadow:0 18px 54px #0006;padding:20px}
+      button{display:grid;place-items:center;width:52px;height:50px;padding:0;background:#25d366;color:white;border-radius:14px 0 0 14px;box-shadow:0 4px 18px #0004}
+      button:focus-visible{outline:3px solid white;outline-offset:-5px}
+      button:hover,button[aria-expanded="true"]{background:#128c52}
+      button[aria-expanded="false"] .close,button[aria-expanded="true"] .mark{display:none}
+      section{position:absolute;right:12px;bottom:62px;width:min(334px,calc(100vw - 24px - env(safe-area-inset-right,0px) - env(safe-area-inset-left,0px)));max-height:calc(100dvh - 100px - env(safe-area-inset-bottom));overflow:auto;background:linear-gradient(145deg,#301956,#101018 58%);border:1px solid #695389;border-radius:22px;box-shadow:0 18px 54px #0006;padding:20px}
       strong{font-size:21px;display:block;margin:8px 0 16px;letter-spacing:-.04em}
       small{color:#ded6f3;font-size:13px}
       a{display:flex;align-items:center;justify-content:space-between;background:#ffffff0d;border:1px solid #ffffff32;padding:12px;border-radius:13px;text-decoration:none;margin:8px 0;font-weight:600}
       a:after{content:'↗';color:#b6ff3b}
       a:hover{background:#7c3aed66}
       :focus-visible{outline:3px solid #ab86ff;outline-offset:2px}
-      @media(max-width:600px){button{padding:14px}span{display:none}}
+      @media(prefers-reduced-motion:no-preference){
+        section:not([hidden]){animation:loopOpen .18s ease-out}
+        @keyframes loopOpen{from{opacity:0;transform:translateY(8px)}}
+      }
     </style>
     <button type="button" aria-controls="options" aria-expanded="false">
-      <svg width="25" height="25" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3.6 17A10 10 0 1 1 7 20.6L2 22Z"/><path fill="currentColor" stroke="none" d="M8 6.6c.5-.2 1.2-.1 1.4.4l1.1 2.4c.2.5-.5 1.1-1 1.7a8 8 0 0 0 3.8 3.4l1.2-1.4c.3-.3 2.9 1 3.1 1.3.3 1.6-1.2 3-3 2.7-3.7-.6-8.2-5-8-8.5.1-1 .7-1.7 1.4-2Z"/></svg>
-      <span></span>
+      <svg class="mark" width="29" height="29" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3.6 17A10 10 0 1 1 7 20.6L2 22Z"/><path fill="currentColor" stroke="none" d="M8 6.6c.5-.2 1.2-.1 1.4.4l1.1 2.4c.2.5-.5 1.1-1 1.7a8 8 0 0 0 3.8 3.4l1.2-1.4c.3-.3 2.9 1 3.1 1.3.3 1.6-1.2 3-3 2.7-3.7-.6-8.2-5-8-8.5.1-1 .7-1.7 1.4-2Z"/></svg>
+      <svg class="close" width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5L19 19M19 5L5 19"/></svg>
     </button>
     <section id="options" hidden>
       <small></small>
@@ -72,7 +78,7 @@
     button.setAttribute('aria-expanded',String(open));
     const label = open ? (en ? 'Close' : 'Cerrar') : (en ? 'Let’s chat' : 'Hablemos');
     button.setAttribute('aria-label',label + ' · WhatsApp');
-    button.querySelector('span').textContent = label;
+    button.title = label + ' · WhatsApp';
     if (open) track('open');
   }
   toggle(false);
@@ -82,7 +88,7 @@
     if (link && e.isTrusted) track(link.dataset.waAction);
     if (!panel.hidden && !e.composedPath().includes(host)) toggle(false);
   },true);
-  host.addEventListener('focusout', e => { if (!panel.hidden && e.relatedTarget !== host) toggle(false); });
+  host.addEventListener('focusout', e => { if (!panel.hidden && e.relatedTarget && e.relatedTarget !== host && !root.contains(e.relatedTarget)) toggle(false); });
   host.addEventListener('keydown', e => {
     if (e.key === 'Escape' && !panel.hidden) { toggle(false); button.focus(); }
   });
