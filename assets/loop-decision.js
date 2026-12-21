@@ -1,6 +1,7 @@
 (()=>{
 const form=document.querySelector('.estimate'), fields=[...form.querySelectorAll('input')],out=form.querySelector('output'), help=form.querySelector('.math'), fmt=n=>n.toLocaleString('es-EC',{maximumFractionDigits:2});
 function calculate(){
+ out.dataset.tlValid='no';
  const [a,b,c,d]=fields.map(f=>f.valueAsNumber),k=form.dataset.kind;
  function error(t){out.textContent='Revisa los datos';help.textContent=t}
  if(fields.some(f=>!Number.isFinite(f.valueAsNumber)||!f.validity.valid))return error('Completa los campos con cantidades válidas. Usa números enteros para los recuentos.');
@@ -17,7 +18,7 @@ function calculate(){
  case 'ceil':n=fmt(Math.ceil(Math.round(a*100)/Math.round(b*100)));t='Para cubrir USD '+fmt(a)+' con USD '+fmt(b)+' de margen por pedido.';break;
  case 'funnel':n=fmt(100*c/a)+' %';t='Calificación · '+fmt(100*b/a)+' %. Cierre · '+(b?fmt(100*c/b)+' %':'sin oportunidades')+'.';break;
  }
- out.textContent=n;help.textContent=t
+ out.dataset.tlValid='yes';out.textContent=n;help.textContent=t
 }
 form.addEventListener('input',calculate);form.addEventListener('submit',e=>{e.preventDefault();calculate()});calculate();
 document.querySelectorAll('.book').forEach(el=>el.addEventListener('click',()=>{if(typeof window.fbq==='function')window.fbq('trackCustom','BookingClick',{service:form.dataset.service})}))

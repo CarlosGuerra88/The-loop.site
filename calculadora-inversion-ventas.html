@@ -369,7 +369,7 @@
 <link rel="icon" href="/favicon.ico">
 <meta property="og:image" content="https://the-loop.site/assets/ventas.webp">
 </head>
-<body>
+<body data-tl-simulator="inversion">
   <a class="skip-link" href="#simulador">Ir al simulador</a>
 
   <header class="topbar">
@@ -747,6 +747,7 @@
 
       const mixDifference = metrics.mixTotal - 100;
       const mixStatus = $("mixStatus");
+      mixStatus.dataset.tlValid = metrics.financialValid && metrics.calls > 0 && metrics.expectedSales > 0 ? "yes" : "no";
       mixStatus.className = `mix-status ${metrics.mixValid && metrics.pricesValid ? "valid" : "invalid"}`;
       if (!metrics.mixValid) mixStatus.textContent = mixDifference < 0 ? `El mix suma ${formatNumber(metrics.mixTotal, 2)}%. Faltan ${formatNumber(Math.abs(mixDifference), 2)} puntos.` : `El mix suma ${formatNumber(metrics.mixTotal, 2)}%. Excede por ${formatNumber(mixDifference, 2)} puntos.`;
       else if (!metrics.pricesValid) mixStatus.textContent = "Todo programa con participación debe tener un precio mayor que $0.";
@@ -963,5 +964,5 @@
     fbq('trackCustom','SimulatorViewed');
   </script>
   <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=971562265434427&amp;ev=PageView&amp;noscript=1" alt=""></noscript>
-</body>
+<script defer src="/assets/js/loop-ga4.js"></script></body>
 </html>
