@@ -65,11 +65,12 @@
       url.searchParams.set('utm_campaign','diagnostico');
       url.searchParams.set('utm_content',slug.replace(/\.html$/,'')+'-'+placement);
     }
+    const english = document.documentElement.lang.startsWith('en');
     const dialog = document.createElement('dialog');
     dialog.id = 'tl-agenda';
-    dialog.setAttribute('aria-label','Agendar diagnóstico gratuito');
+    dialog.setAttribute('aria-label',english ? 'Book a free consultation' : 'Agendar diagnóstico gratuito');
     dialog.style.cssText = 'position:fixed;inset:0;margin:auto;padding:0;border:0;border-radius:16px;width:min(980px,98vw);max-width:100vw;height:min(830px,95dvh);max-height:98vh;background:white;color:#19142b;box-shadow:0 0 0 100vmax #070513b8;overflow:auto';
-    dialog.innerHTML = '<div style="display:flex;align-items:center;justify-content:space-between;background:#171124;padding:12px 16px;gap:8px;font:600 14px system-ui;color:white"><span>Diagnóstico · 30 min</span><a target="_blank" rel="noopener" style="color:#cbff72;text-decoration:underline">Abrir en Calendly ↗</a><button type="button" autofocus style="color:white;background:transparent;cursor:pointer;padding:8px;border:1px solid #9986b6;border-radius:8px;font:inherit">Cerrar</button></div><div role="status" style="padding:12px;font:15px system-ui">Cargando horarios…</div><div style="height:calc(100% - 68px);min-height:490px;min-width:310px"></div>';
+    dialog.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;background:#171124;padding:12px 16px;gap:8px;font:600 14px system-ui;color:white"><span>${english ? 'Consultation · 30 min' : 'Diagnóstico · 30 min'}</span><a target="_blank" rel="noopener" style="color:#cbff72;text-decoration:underline">${english ? 'Open in Calendly ↗' : 'Abrir en Calendly ↗'}</a><button type="button" autofocus style="color:white;background:transparent;cursor:pointer;padding:8px;border:1px solid #9986b6;border-radius:8px;font:inherit">${english ? 'Close' : 'Cerrar'}</button></div><div role="status" style="padding:12px;font:15px system-ui">${english ? 'Loading times…' : 'Cargando horarios…'}</div><div style="height:calc(100% - 68px);min-height:490px;min-width:310px"></div>`;
     const host = dialog.lastElementChild, status = dialog.querySelector('[role=status]');
     dialog.querySelector('a').href = url.href;
     dialog.querySelector('button').onclick = () => dialog.close();
@@ -96,7 +97,7 @@
       window.Calendly.initInlineWidget({url:url.href,parentElement:host});
       status.hidden = true;
     }).catch(() => {
-      status.textContent = 'Para ver los horarios, usa «Abrir en Calendly» arriba.';
+      status.textContent = english ? 'Use the Open in Calendly link above to see available times.' : 'Para ver los horarios, usa «Abrir en Calendly» arriba.';
     });
   }
   document.addEventListener('click', e => {
