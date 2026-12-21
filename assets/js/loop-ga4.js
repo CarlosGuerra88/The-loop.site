@@ -37,12 +37,77 @@
   }
   document.addEventListener('visibilitychange', visibility);
   visibility();
+  // Only open Calendly on an explicit click. Keep a direct link if the widget fails.
+  let widgetReady;
+  const confirmed = new Set();
+  function loadWidget() {
+    if (window.Calendly?.initInlineWidget) return Promise.resolve();
+    if (!widgetReady) widgetReady = new Promise((resolve,reject) => {
+      const script = document.createElement('script');
+      script.src = 'https://assets.calendly.com/assets/external/widget.js';
+      script.async = true;
+      script.onload = () => window.Calendly?.initInlineWidget ? resolve() : reject();
+      script.onerror = reject;
+      document.head.appendChild(script);
+    }).catch(() => { widgetReady = null; throw Error('Calendly unavailable'); });
+    return widgetReady;
+  }
+  function openBooking(e, a, placement) {
+    if (a.pathname.replace(/\/$/,'') !== '/the-loop-marketing' ||
+        e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.button !== 0 ||
+        !window.HTMLDialogElement || document.getElementById('tl-agenda')) return;
+    const url = new URL(a.href);
+    url.pathname = '/the-loop-marketing/30min';
+    const slug = location.pathname.split('/').filter(Boolean).pop() || 'inicio';
+    if (!url.searchParams.has('utm_content')) {
+      url.searchParams.set('utm_source','the-loop.site');
+      url.searchParams.set('utm_medium','web');
+      url.searchParams.set('utm_campaign','diagnostico');
+      url.searchParams.set('utm_content',slug.replace(/\.html$/,'')+'-'+placement);
+    }
+    const dialog = document.createElement('dialog');
+    dialog.id = 'tl-agenda';
+    dialog.setAttribute('aria-label','Agendar diagnóstico gratuito');
+    dialog.style.cssText = 'position:fixed;inset:0;margin:auto;padding:0;border:0;border-radius:16px;width:min(980px,98vw);max-width:100vw;height:min(830px,95dvh);max-height:98vh;background:white;color:#19142b;box-shadow:0 0 0 100vmax #070513b8;overflow:auto';
+    dialog.innerHTML = '<div style="display:flex;align-items:center;justify-content:space-between;background:#171124;padding:12px 16px;gap:8px;font:600 14px system-ui;color:white"><span>Diagnóstico · 30 min</span><a target="_blank" rel="noopener" style="color:#cbff72;text-decoration:underline">Abrir en Calendly ↗</a><button type="button" autofocus style="color:white;background:transparent;cursor:pointer;padding:8px;border:1px solid #9986b6;border-radius:8px;font:inherit">Cerrar</button></div><div role="status" style="padding:12px;font:15px system-ui">Cargando horarios…</div><div style="height:calc(100% - 68px);min-height:490px;min-width:310px"></div>';
+    const host = dialog.lastElementChild, status = dialog.querySelector('[role=status]');
+    dialog.querySelector('a').href = url.href;
+    dialog.querySelector('button').onclick = () => dialog.close();
+    document.body.appendChild(dialog);
+    try { dialog.showModal(); } catch { dialog.remove(); return; }
+    e.preventDefault();
+    function receive(msg) {
+      const frame = host.querySelector('iframe');
+      if (!frame || !msg.source || msg.source !== frame.contentWindow ||
+          msg.origin !== 'https://calendly.com' || msg.data?.event !== 'calendly.event_scheduled') return;
+      const uri = msg.data.payload?.event?.uri;
+      if (typeof uri !== 'string' || !/^https:\/\/api\.calendly\.com\/(?:api\/v2\/)?scheduled_events\/[a-z0-9_-]+$/i.test(uri) || confirmed.has(uri)) return;
+      confirmed.add(uri);
+      emit('appointment_confirmed',{placement,booking_channel:'calendly_embed'});
+    }
+    window.addEventListener('message',receive);
+    dialog.addEventListener('close', () => {
+      window.removeEventListener('message',receive);
+      dialog.remove();
+      a.focus({preventScroll:true});
+    },{once:true});
+    loadWidget().then(() => {
+      if (!dialog.open) return;
+      window.Calendly.initInlineWidget({url:url.href,parentElement:host});
+      status.hidden = true;
+    }).catch(() => {
+      status.textContent = 'Para ver los horarios, usa «Abrir en Calendly» arriba.';
+    });
+  }
   document.addEventListener('click', e => {
     if (!e.isTrusted || e.defaultPrevented) return;
     const a = e.target.closest('a[href]');
     if (!a) return;
     if (a.origin === 'https://calendly.com') {
-      emit('schedule_click', {placement:a.closest('header,nav')?'navigation':a.closest('footer')?'footer':'content'});
+      if (a.closest('#tl-agenda')) return;
+      const placement = a.closest('header,nav')?'navigation':a.closest('footer')?'footer':'content';
+      emit('schedule_click', {placement});
+      openBooking(e, a, placement);
     } else if (a.origin === location.origin) {
       const kind = a.pathname === '/blog/ecommerce-moda-infantil-guayaquil/' ? 'ecommerce'
         : ['#caso','#trabajos','#portafolio'].includes(a.hash) ? a.hash.slice(1) : '';
