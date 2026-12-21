@@ -5,6 +5,9 @@
   const simulator = document.body.dataset.tlSimulator;
   const consentRequired = document.body.hasAttribute('data-tl-consent');
   function emit(name, params = {}) {
+    if (name === 'appointment_confirmed' || name === 'calculator_complete') {
+      window.dispatchEvent(new CustomEvent('tl:conversion',{detail:name}));
+    }
     if (consentRequired && document.body.dataset.tlConsent !== 'yes') return;
     if (typeof window.gtag !== 'function') return;
     if (service) params.service_name = service;

@@ -63,4 +63,4 @@ if(!ad.validity.valid||!unit.validity.valid||!Number.isSafeInteger(a+35000)||!Nu
 const n=Math.ceil((a+35000)/u),fmt=x=>(x/100).toLocaleString('es-EC',{maximumFractionDigits:2});
 result.dataset.tlValid='yes';result.textContent=n+(n===1?' venta al mes':' ventas al mes');math.textContent='USD '+fmt(a)+' de pauta + USD 350 de gestión = USD '+fmt(a+35000)+'. Con USD '+fmt(u)+' de margen, '+(n===1?'una venta adicional cubre':'esas ventas adicionales cubren')+' ambos gastos.'}
 [ad,unit].forEach(x=>x.addEventListener('input',calc));calc()
-</script><script defer src="/assets/js/loop-ga4.js"></script><script defer src="/assets/js/loop-chat.js"></script></body></html>
+</script><script defer src="/assets/js/loop-meta.js"></script><script defer src="/assets/js/loop-ga4.js"></script><script defer src="/assets/js/loop-chat.js"></script></body></html>
