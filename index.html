@@ -425,7 +425,7 @@ section[id]{scroll-margin-top:70px}
 @media(min-width:961px){#industrias .ind-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:640px){.hhero #promise{font-size:clamp(27px,8vw,42px)}.hhero .eyebrow{letter-spacing:.06em;font-size:11px}}
 </style></head>
-<body>
+<body data-tl-simulator="conversion">
 
 <header class="topbar">
   <div class="wrap">
@@ -480,9 +480,9 @@ section[id]{scroll-margin-top:70px}
 <div class="panel">
 <strong>Conversión de consultas en ventas</strong>
 <small>Ejemplo editable · El cálculo se hace en tu navegador.</small>
-<label>Consultas recibidas<input id="stage0" type="number" min="0" step="1" inputmode="numeric" value="100"></label>
-<label>Personas que cotizaron<input id="stage1" type="number" min="0" step="1" inputmode="numeric" value="30"></label>
-<label>Personas que compraron<input id="stage2" type="number" min="0" step="1" inputmode="numeric" value="3"></label>
+<label>Consultas recibidas<input data-tl-field id="stage0" type="number" min="0" step="1" inputmode="numeric" value="100"></label>
+<label>Personas que cotizaron<input data-tl-field id="stage1" type="number" min="0" step="1" inputmode="numeric" value="30"></label>
+<label>Personas que compraron<input data-tl-field id="stage2" type="number" min="0" step="1" inputmode="numeric" value="3"></label>
 <output for="stage0 stage1 stage2" id="conversion" aria-live="polite">El 30 % recibió una cotización. El 10 % de quienes cotizaron compró. Conversión total del 3 %.</output>
 </div></div></div></section>
 
@@ -612,12 +612,12 @@ document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
 const inputs=[0,1,2].map(i=>document.getElementById('stage'+i));
 const out=document.getElementById('conversion');
 const rate=(x,y)=>(100*x/y).toLocaleString('es-EC',{maximumFractionDigits:2})+' %';
-function calculate(){
+function calculate(){out.dataset.tlValid='no';
  const [n,q,s]=inputs.map(el=>el.valueAsNumber);
  if(![n,q,s].every(v=>Number.isSafeInteger(v)&&v>=0)){out.textContent='Ingresa tres números enteros, sin valores negativos.';return;}
  if(s>q||q>n){out.textContent='Revisa las cifras. Las compras no pueden superar las cotizaciones ni estas superar las consultas.';return;}
  if(!n){out.textContent='Necesitas al menos una consulta para calcular la conversión.';return;}
- out.textContent=q?'El '+rate(q,n)+' recibió una cotización. El '+rate(s,q)+' de quienes cotizaron compró. Conversión total del '+rate(s,n)+'.':'Sin cotizaciones, revisa la primera respuesta a las consultas. Conversión total del 0 %.';
+ out.dataset.tlValid='yes';out.textContent=q?'El '+rate(q,n)+' recibió una cotización. El '+rate(s,q)+' de quienes cotizaron compró. Conversión total del '+rate(s,n)+'.':'Sin cotizaciones, revisa la primera respuesta a las consultas. Conversión total del 0 %.';
 }
 inputs.forEach(el=>el.addEventListener('input',calculate));calculate();
 })();
@@ -781,4 +781,4 @@ function schedule(){if(!ticking){requestAnimationFrame(frame);ticking=true}}
  }
  restoreGroup();window.addEventListener('hashchange',restoreGroup);
 })();
-</script></body></html>
+</script><script defer src="/assets/js/loop-ga4.js"></script></body></html>
