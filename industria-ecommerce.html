@@ -281,4 +281,4 @@ document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
 document.querySelectorAll('.faq-item').forEach(function(item){var btn=item.querySelector('.faq-q');btn.addEventListener('click',function(){var open=item.classList.contains('open');document.querySelectorAll('.faq-item').forEach(function(x){x.classList.remove('open');x.querySelector('.faq-q').setAttribute('aria-expanded','false');});if(!open){item.classList.add('open');btn.setAttribute('aria-expanded','true');}});});
 (function(){var el=document.getElementById('roasNum');if(!el)return;var t=9.07,f=false,pn=el.closest('.panel');var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!f){f=true;var s=null,d=1500;function st(ts){if(!s)s=ts;var p=Math.min((ts-s)/d,1);var e2=1-Math.pow(1-p,3);el.textContent=(t*e2).toFixed(2);if(p<1)requestAnimationFrame(st);}requestAnimationFrame(st);}});},{threshold:.4});o.observe(pn);})();
 </script>
-<script defer src="/assets/js/loop-ga4.js"></script></body></html>
+<script defer src="/assets/js/loop-ga4.js"></script><script defer src="/assets/js/loop-chat.js"></script></body></html>
