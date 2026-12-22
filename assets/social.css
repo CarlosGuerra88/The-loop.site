@@ -1,0 +1,6 @@
+footer .tl-social{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 22px;width:100%;flex-basis:100%;box-sizing:border-box;padding:6px 8px 12px}
+footer .tl-social a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#e4dafa;font:600 14px/1.4 Inter,system-ui,sans-serif;text-decoration:none;letter-spacing:normal;text-transform:none}
+footer .tl-social svg{flex:none}
+footer .tl-social a:hover,footer .tl-social a:focus-visible{color:#b6ff3b}
+footer .tl-social a:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:5px}
+@media(max-width:640px){footer .tl-social{padding-bottom:64px}}
