@@ -39,4 +39,4 @@ function actualizar(){
 perfil.onchange=actualizar;
 botones.forEach(a=>a.onclick=()=>{perfil.value=a.dataset.perfil;actualizar();$('#caso').scrollIntoView({block:'nearest'})});
 document.querySelector('form').onsubmit=function(e){e.preventDefault();const d=Object.fromEntries(new FormData(this));const msg=[d.perfil==='Abogados'?'Hola, The Loop. Quiero evaluar canales para anunciar mi estudio jurídico.':['Dentistas','Clínicas y médicos'].includes(d.perfil)?'Hola, The Loop. Quiero revisar si puedo anunciar mi especialidad en ChatGPT.':['Banca','Cooperativas','Seguros'].includes(d.perfil)?'Hola, The Loop. Quiero revisar qué canales admite mi producto.':'Hola, The Loop. Quiero evaluar una campaña en ChatGPT.', 'Perfil: '+(d.perfil||'Otro'),'Oferta: '+d.producto,'Mercado: '+d.mercado,'Objetivo: '+d.objetivo,'Pauta mensual: '+(d.monto.trim()||'Por definir')].join('\n');window.dataLayer.push({event:'whatsapp_click',landing:'visibilidad-chatgpt'});window.open('https://wa.me/593984006648?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer')}
-</script></html>
+</script><script defer src="/assets/js/loop-hotjar.js"></script></html>

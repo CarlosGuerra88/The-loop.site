@@ -47,18 +47,29 @@
     box.style.cssText='position:fixed;bottom:86px;left:14px;max-width:390px;width:calc(100% - 28px);box-sizing:border-box;padding:16px;border:1px solid #695489;background:#16131f;color:white;font:14px/1.5 system-ui;border-radius:18px;z-index:10000;box-shadow:0 6px 30px #0005';
     const msg=document.createElement('p');
     msg.style.cssText='margin:0 0 10px;color:white;font:inherit';
-    msg.textContent=en?'Allow Meta cookies to measure visits, WhatsApp clicks and bookings from ads?':'¿Aceptas cookies de Meta para medir visitas, clics en WhatsApp y reservas de nuestros anuncios?';
-    function save(value) {
-      try {localStorage.setItem(key,value);} catch {}
-      box.remove(); apply(value==='yes');
+    msg.textContent=en?'Can we measure how you use this site? You choose what to allow and can change it in the footer.':'¿Nos permites medir cómo usas el sitio? Tú eliges qué aceptar y puedes cambiarlo al pie de la página.';
+    function option(text,checked) {
+      const label=document.createElement('label'), input=document.createElement('input');
+      label.style.cssText='display:block;margin:0 0 8px;color:white;font:inherit';
+      input.type='checkbox'; input.checked=checked; input.style.cssText='width:auto;margin:0 8px 0 0';
+      label.append(input,text); box.append(label);
+      return input;
     }
-    box.append(msg,button(en?'Accept':'Aceptar',()=>save('yes')),button(en?'Decline':'Rechazar',()=>save('no')));
+    function save(meta,hotjar) {
+      choice=meta?'yes':'no';
+      try {localStorage.setItem(key,choice);} catch {}
+      box.remove(); apply(meta); window.tlHotjar?.save(hotjar);
+    }
+    box.append(msg);
+    const meta=option(en?'Meta: visits, WhatsApp clicks and bookings from our ads.':'Meta: visitas, clics en WhatsApp y reservas de nuestros anuncios.',choice==='yes');
+    const hotjar=option(en?'Hotjar: records your clicks, scrolling and movements to improve the site. What you type is hidden.':'Hotjar: graba tus clics, desplazamientos y movimientos para mejorar el sitio. Lo que escribes se oculta.',window.tlHotjar?.choice()==='yes');
+    box.append(button(en?'Accept all':'Aceptar todo',()=>save(true,true)),button(en?'Decline all':'Rechazar todo',()=>save(false,false)),button(en?'Save selection':'Guardar selección',()=>save(meta.checked,hotjar.checked)));
     document.body.appendChild(box);
   }
-  const edit=button(en?'Meta cookies':'Cookies de Meta',settings);
+  const edit=button(en?'Cookie preferences':'Preferencias de cookies',settings);
   edit.style.cssText='cursor:pointer;background:none;border:0;text-decoration:underline;color:inherit;font:13px system-ui;margin:12px';
   (document.querySelector('footer')||document.body).appendChild(edit);
   window.addEventListener('storage',e=>{if(e.key===key || e.key===null)apply(e.newValue==='yes')});
   apply(choice==='yes');
-  if (!['yes','no'].includes(choice)) settings();
+  if (!['yes','no'].includes(choice) || (window.tlHotjar && !['yes','no'].includes(window.tlHotjar.choice()))) settings();
 })();

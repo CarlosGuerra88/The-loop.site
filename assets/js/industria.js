@@ -84,7 +84,9 @@
     const url = 'https://wa.me/593984006648?text=' + encodeURIComponent(preview());
     if (typeof window.gtag === 'function') window.gtag('event', 'whatsapp_click', {send_to: 'G-FSK563SVSJ', intent: 'brief', language: L('es', 'en'), service_name: service});
     if (window.tlMarketingAllowed && window.tlMetaActive && window.fbq) window.fbq('track', 'Contact', {content_name: service, content_category: 'service'});
-    done.querySelector('a').href = url;
+    const link = done.querySelector('a');
+    link.href = 'https://wa.me/593984006648';
+    link.onclick = ev => { ev.preventDefault(); window.open(url, '_blank', 'noopener,noreferrer'); };
     done.hidden = false;
     window.open(url, '_blank', 'noopener,noreferrer');
   });
