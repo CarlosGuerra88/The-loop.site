@@ -228,3 +228,5 @@ output{display:block;margin:18px 0 14px;font-size:16px;line-height:1.45;min-heig
 @media(max-width:860px){.weeks.line{padding-left:22px}.weeks.line li::before{display:none}.weeks.line::before{content:"";position:absolute;left:0;top:0;width:3px;height:100%;background:var(--lime);transform:scaleY(var(--p,0));transform-origin:0 0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 .foot a[hreflang="es"]::after,.nav a[hreflang="es"]::after,.proof a[hreflang="es"]::after,.hero-proof a[hreflang="es"]::after{content:" (ES)";font-size:.85em}
+.amxp{margin:0 0 26px}.amx{display:block;color:#d9b8ff;max-width:100%;height:auto}
+.amxp small{display:block;font-size:14px;color:var(--lav);margin-top:8px}
