@@ -15,7 +15,22 @@
 <link rel="canonical" href="https://the-loop.site/paginas-web/"><link rel="icon" href="/favicon.ico">
 <meta name="description" content="Una página con tu oferta, adaptada al celular y conectada a tu WhatsApp. También creamos sitios web y tiendas online.">
 <meta property="og:type" content="website"><meta property="og:locale" content="es_EC"><meta property="og:site_name" content="The Loop"><meta property="og:title" content="Tu landing page desde USD 300 + IVA"><meta property="og:description" content="Una página con tu oferta, adaptada al celular y conectada a tu WhatsApp."><meta property="og:url" content="https://the-loop.site/paginas-web/"><meta property="og:image" content="https://the-loop.site/assets/web/aziriz.webp">
+<script>
+// Prueba A/B de la portada. A: precio primero. B: el problema diario primero. Lo demás es igual.
+// ?v=a o ?v=b muestran una versión para revisarla y se miden aparte de la prueba.
+(() => {
+  const pedida = (new URLSearchParams(location.search).get('v') || '').toLowerCase();
+  const revision = pedida === 'a' || pedida === 'b';
+  let v = revision ? pedida : '';
+  if (!v) { try { v = sessionStorage.getItem('tl_portada'); } catch {} }
+  if (v !== 'a' && v !== 'b') v = Math.random() < .5 ? 'a' : 'b';
+  if (!revision) { try { sessionStorage.setItem('tl_portada',v); } catch {} }
+  document.documentElement.dataset.v = v;
+  window.tlVersion = {letra:v.toUpperCase(),servicio:'Páginas web ' + (revision ? 'revisión ' : '') + v.toUpperCase()};
+})();
+</script>
 <style>
+.solo-b,[data-v=b] .solo-a{display:none}[data-v=b] .solo-b{display:block}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:#07080d;color:#faf9fe;font:17px/1.55 Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
@@ -110,13 +125,15 @@ footer a{color:inherit}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head>
-<body data-tl-service="Páginas web">
+<body data-tl-service="Páginas web"><script>document.body.dataset.tlService=tlVersion.servicio</script>
 <header><div class="w"><a href="/"><img src="/assets/loop.png" alt="">THE LOOP</a><span>Cuenca y Guayaquil</span></div></header>
 <main>
 <section class="portada"><div class="w"><div>
 <p class="sobre">Páginas web para negocios en Ecuador</p>
-<h1>Tu <span class="junto">landing page,</span> <span class="junto">desde USD 300 + IVA</span></h1>
-<p class="entrada">Una página con tu oferta, adaptada al celular y conectada a tu WhatsApp. También hacemos sitios y tiendas online.</p>
+<div class="solo-a"><h1>Tu <span class="junto">landing page,</span> <span class="junto">desde USD 300 + IVA</span></h1>
+<p class="entrada">Una página con tu oferta, adaptada al celular y conectada a tu WhatsApp. También hacemos sitios y tiendas online.</p></div>
+<div class="solo-b"><h1>Que tu página responda <span class="junto">«¿precio?»</span> por ti</h1>
+<p class="entrada">Muestra qué vendes, cuánto cuesta y cómo pedirlo en una landing page desde USD 300 + IVA. También hacemos sitios y tiendas online.</p></div>
 <a class="btn" id="principal" data-wa="portada" data-msg="Quiero cotizar mi página web. Vendo: " href="https://wa.me/593984006648?text=Hola%2C%20The%20Loop.%20Quiero%20cotizar%20mi%20p%C3%A1gina%20web.%20Vendo%3A%20"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3.6 17A10 10 0 1 1 7 20.6L2 22Z"/></svg>Cotizar por WhatsApp</a>
 <p class="nota">Cuéntanos qué vendes. Cotizar no tiene costo.</p>
 </div>
@@ -165,11 +182,11 @@ footer a{color:inherit}
   // Referencia del anuncio: solo etiquetas de campaña, sin identificadores personales.
   const q = new URLSearchParams(location.search);
   const limpiar = t => (t || '').replace(/[^\p{L}\p{N} _.|-]/gu,'').trim().slice(0,60);
-  const ref = ['utm_campaign','utm_content'].map(k => limpiar(q.get(k))).filter(Boolean).join(' / ') || (q.has('fbclid') ? 'Meta, sin etiquetas' : '');
+  const ref = [...(['utm_campaign','utm_content'].map(k => limpiar(q.get(k))).filter(Boolean).join(' / ') || (q.has('fbclid') ? 'Meta, sin etiquetas' : 'web')).split(' / '),tlVersion.letra].join(' / ');
   document.querySelectorAll('[data-wa]').forEach(a => {
-    if (ref) a.href = 'https://wa.me/593984006648?text=' + encodeURIComponent('Hola, The Loop. (Ref: ' + ref + ')\n' + a.dataset.msg);
+    a.href = 'https://wa.me/593984006648?text=' + encodeURIComponent('Hola, The Loop. (Ref: ' + ref + ')\n' + a.dataset.msg);
     // El evento Contact de Meta lo envía loop-meta.js, solo con consentimiento.
-    a.addEventListener('click', e => { if (e.isTrusted) gtag('event','whatsapp_click',{send_to:'G-FSK563SVSJ',intent:a.dataset.wa,language:'es',service_name:'Páginas web'}); });
+    a.addEventListener('click', e => { if (e.isTrusted) gtag('event','whatsapp_click',{send_to:'G-FSK563SVSJ',intent:a.dataset.wa,language:'es',service_name:tlVersion.servicio}); });
   });
   // La barra inferior aparece cuando el botón principal sale de pantalla.
   if ('IntersectionObserver' in window) new IntersectionObserver(e => document.body.classList.toggle('ver-fija',!e[e.length-1].isIntersecting)).observe(document.getElementById('principal'));
