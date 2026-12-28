@@ -35,11 +35,27 @@
   document.documentElement.dataset.v = v;
   window.tlVersion = {letra:v.toUpperCase(),servicio:'Páginas web ' + (revision ? 'revisión ' : '') + v.toUpperCase()};
 })();
+// Promoción de fin de año. Se apaga sola el 31 de diciembre de 2026 a las 23:59, hora de Ecuador.
+if (Date.now() < Date.parse('2027-01-01T05:00:00Z')) document.documentElement.classList.add('promo');
 </script>
 <style>
 .solo-b,.solo-t,[data-v=b] .solo-a,[data-v=t] .solo-a,[data-v=t] .no-t{display:none}[data-v=b] .solo-b{display:block}[data-v=t] .solo-t{display:revert}
 [data-v=t] .va-primero{order:-1}
+.en-promo,.promo .sin-promo{display:none}.promo .en-promo{display:revert}.promo a.franja.en-promo{display:block}
 *{box-sizing:border-box}
+.franja{background:#b6ff3b;color:#0b0d08;text-align:center;text-decoration:none;font-size:15px;line-height:1.35;padding:10px 5%}
+.franja b{text-decoration:underline;text-underline-offset:3px}
+.dos{display:grid;grid-template-columns:1fr 1.25fr;gap:18px;margin-top:30px;align-items:start}
+.dos>div{border:1px solid #cfc6b4;border-radius:22px;padding:26px}
+.dos .hoy{background:#201536;border-color:#201536}
+.dos h3,.dos .monto{color:#14111c}.dos .hoy h3,.dos .hoy .monto{color:#fff}
+.monto{font-size:clamp(28px,3vw,40px);font-weight:800;letter-spacing:-.04em;line-height:1.1;margin:10px 0 4px}
+.monto s{font-size:.62em;font-weight:600;color:#c9b2ff;margin-right:8px}
+.claro .hoy p,.claro .hoy li{color:#e4dff0}
+.dos p{font-size:15px}
+.dos li{padding:11px 0;border-bottom:1px solid #d9d2c3;font-size:16px}.dos .hoy li{border-color:#4a3a6e}
+.dos ul{margin:14px 0 20px}
+.dos .letra{margin-top:14px;font-size:14px}
 html{scroll-behavior:smooth}
 body{margin:0;background:#07080d;color:#faf9fe;font:17px/1.55 Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
 .w{width:min(1080px,90%);margin:auto}
@@ -118,7 +134,9 @@ footer a{color:inherit}
  .portada .w,.dudas{grid-template-columns:1fr;gap:34px}
  .portada p.entrada{margin:14px 0 18px}
  .btn{width:100%}
- .servicios,.trabajos,.alcance{grid-template-columns:1fr}
+ .servicios,.trabajos,.alcance,.dos{grid-template-columns:1fr}
+ .dos .hoy{order:-1}
+ .franja{font-size:14px;padding:8px 5%}
  .alcance{gap:30px}
  ol,.prueba ol{grid-template-columns:1fr;gap:22px}
  ol li{display:grid;grid-template-columns:42px 1fr;column-gap:4px}
@@ -144,6 +162,7 @@ footer a{color:inherit}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head>
 <body data-tl-service="Páginas web"><script>document.body.dataset.tlService=tlVersion.servicio</script>
+<a class="franja en-promo" href="#promo">Hasta el 31 de diciembre: landing completa por <b class="junto">USD 300 + IVA</b>. Antes, <span class="junto">USD 500.</span></a>
 <header><div class="w"><a href="/"><img src="/assets/loop.png" alt="">THE LOOP</a><span>Cuenca y Guayaquil</span></div></header>
 <main>
 <section class="portada"><div class="w"><div>
@@ -188,7 +207,16 @@ footer a{color:inherit}
 <div><h3>Cómo entregas</h3><ul><li>Si haces envíos, y a qué ciudades</li><li>Si tus clientes pueden retirar en tu local</li></ul></div>
 </div><p style="margin-top:26px;max-width:44em">Cuéntanos esto por WhatsApp y te enviamos la cotización. Dominio y alojamiento se cotizan aparte.</p></div></section>
 
-<section class="claro no-t"><div class="w"><h2>Esto cubre tu landing de USD 300</h2>
+<section class="claro en-promo" id="promo"><div class="w"><h2>Por USD 300, la landing de USD 500</h2>
+<p style="margin-top:14px;max-width:44em">Es nuestra promoción de fin de año. Termina el 31 de diciembre de 2026 y son 3 cupos.</p>
+<div class="dos">
+<div><h3>Landing básica</h3><div class="monto">USD 300</div><p>+ IVA. En total, USD 345.</p><ul><li>Una página para una sola oferta</li><li>Diseño adaptado al celular</li><li>Botón a tu WhatsApp, probado antes de publicar</li><li>Conteo de los clics a tu WhatsApp</li><li>Una ronda de cambios</li></ul><p>Este precio sigue igual en enero. Tú nos das los textos. Dominio y alojamiento van aparte.</p></div>
+<div class="hoy"><h3>Landing completa</h3><div class="monto"><s>USD 500</s> USD 300</div><p>+ IVA. En total, USD 345 en lugar de <span class="junto">USD 575</span>.</p><ul><li>Todo lo de la landing básica</li><li>Escribimos los textos contigo</li><li>Cada mensaje te llega con el código del anuncio que lo trajo</li><li>Dominio .com y alojamiento del primer año, a tu nombre</li><li>Una segunda ronda de cambios</li><li>A los 30 días revisamos contigo las visitas y los clics a tu WhatsApp</li></ul>
+<a class="btn" data-wa="promo" data-que="la promoción de fin de año" href="https://wa.me/593984006648?text=Hola%2C%20quiero%20cotizar%20la%20promoci%C3%B3n%20de%20fin%20de%20a%C3%B1o%20para%20mi%20negocio.%20%C2%BFMe%20cuentan%20c%C3%B3mo%20funciona%3F">Quiero la promoción</a>
+<p class="letra">Reservas tu cupo con el 50 % hasta el 31 de diciembre a las 23:59. Desde el 1 de enero, la landing completa vuelve a USD 500 + IVA. La publicidad y las renovaciones desde el segundo año no están incluidas.</p></div>
+</div></div></section>
+
+<section class="claro no-t sin-promo"><div class="w"><h2>Esto cubre tu landing de USD 300</h2>
 <div class="alcance">
 <div><h3>Nosotros hacemos</h3><ul><li>Una página para una sola oferta</li><li>Diseño adaptado al celular</li><li>Botón a tu WhatsApp, probado antes de publicar</li><li>Conteo de los clics a tu WhatsApp</li><li>Una ronda de cambios</li></ul></div>
 <div><h3>Tú nos entregas</h3><ul><li>Los textos de tu oferta</li><li>Tu logo y tus fotos</li><li>El número de WhatsApp que atiende</li><li>El acceso a tu dominio, si ya tienes</li></ul></div>
@@ -200,8 +228,8 @@ footer a{color:inherit}
 
 <section style="padding-top:0"><div class="w dudas"><h2>Antes de escribirnos</h2><div>
 <details><summary>¿No me basta con Instagram o una plantilla?</summary><p>Te basta si tu cliente encuentra ahí qué vendes, cuánto cuesta y cómo pedirlo. Una plantilla te sirve si tienes tiempo para armarla y revisarla en el celular. Con nosotros la recibes diseñada, probada y publicada.</p></details>
-<details><summary>¿Y si no tengo textos ni fotos?</summary><p>Podemos encargarnos. Lo cotizamos aparte y te decimos cuánto suma al plazo.</p></details>
-<details><summary>¿Necesito tener un dominio?</summary><p>Tu página necesita uno. Si aún no lo tienes, te decimos cuál comprar y cuánto cuesta antes de empezar.</p></details>
+<details><summary>¿Y si no tengo textos ni fotos?</summary><p>Podemos encargarnos. Lo cotizamos aparte y te decimos cuánto suma al plazo.<span class="en-promo"> La landing completa de la promoción ya incluye los textos.</span></p></details>
+<details><summary>¿Necesito tener un dominio?</summary><p>Tu página necesita uno. Si aún no lo tienes, te decimos cuál comprar y cuánto cuesta antes de empezar.<span class="en-promo"> La landing completa de la promoción lo incluye el primer año.</span></p></details>
 <details><summary>¿Me garantizan ventas?</summary><p>No. Nos comprometemos con lo que entregamos y con el plazo. Las ventas dependen también de tu oferta, tu precio y la atención que das.</p></details>
 <details><summary>¿Qué pasa si algo falla después?</summary><p>Durante 30 días desde que aceptas la entrega corregimos sin costo los errores de nuestra implementación. No cubre funciones nuevas ni cambios hechos por terceros.</p></details>
 <details><summary>¿Puedo empezar con una landing y luego crecer?</summary><p>Sí. Cuando necesites más páginas o una tienda online, te cotizamos esa ampliación.</p></details>
