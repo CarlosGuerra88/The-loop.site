@@ -35,27 +35,32 @@
   document.documentElement.dataset.v = v;
   window.tlVersion = {letra:v.toUpperCase(),servicio:'Páginas web ' + (revision ? 'revisión ' : '') + v.toUpperCase()};
 })();
-// Promoción de fin de año. Se apaga sola el 31 de diciembre de 2026 a las 23:59, hora de Ecuador.
-if (Date.now() < Date.parse('2027-01-01T05:00:00Z')) document.documentElement.classList.add('promo');
+// Promoción de fin de año. Mientras dura, A y B muestran la misma portada con la oferta y la prueba A/B queda en pausa:
+// el mensaje de WhatsApp y Analytics no llevan letra de versión. Se apaga sola el 31 de diciembre de 2026 a las 23:59, hora de Ecuador.
+if (Date.now() < Date.parse('2027-01-01T05:00:00Z')) {
+  document.documentElement.classList.add('promo');
+  if (tlVersion.letra !== 'T') tlVersion.servicio = 'Páginas web promoción';
+}
 </script>
 <style>
 .solo-b,.solo-t,[data-v=b] .solo-a,[data-v=t] .solo-a,[data-v=t] .no-t{display:none}[data-v=b] .solo-b{display:block}[data-v=t] .solo-t{display:revert}
 [data-v=t] .va-primero{order:-1}
 .en-promo,.promo .sin-promo{display:none}.promo .en-promo{display:revert}.promo a.franja.en-promo{display:block}
 *{box-sizing:border-box}
+.oferta{display:none}
+.promo:not([data-v=t]) .oferta{display:block}.promo:not([data-v=t]) :is(.solo-a,.solo-b,.sin-oferta){display:none}
+.promo:not([data-v=t]) a.franja.en-promo{display:none}
 .franja{background:#b6ff3b;color:#0b0d08;text-align:center;text-decoration:none;font-size:15px;line-height:1.35;padding:10px 5%}
 .franja b{text-decoration:underline;text-underline-offset:3px}
-.dos{display:grid;grid-template-columns:1fr 1.25fr;gap:18px;margin-top:30px;align-items:start}
-.dos>div{border:1px solid #cfc6b4;border-radius:22px;padding:26px}
-.dos .hoy{background:#201536;border-color:#201536}
-.dos h3,.dos .monto{color:#14111c}.dos .hoy h3,.dos .hoy .monto{color:#fff}
-.monto{font-size:clamp(28px,3vw,40px);font-weight:800;letter-spacing:-.04em;line-height:1.1;margin:10px 0 4px}
-.monto s{font-size:.62em;font-weight:600;color:#c9b2ff;margin-right:8px}
-.claro .hoy p,.claro .hoy li{color:#e4dff0}
-.dos p{font-size:15px}
-.dos li{padding:11px 0;border-bottom:1px solid #d9d2c3;font-size:16px}.dos .hoy li{border-color:#4a3a6e}
-.dos ul{margin:14px 0 20px}
-.dos .letra{margin-top:14px;font-size:14px}
+.rebaja{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin:20px 0 14px;font-weight:800;letter-spacing:-.05em;line-height:1}
+.rebaja s{font-size:clamp(26px,2.8vw,34px);font-weight:600;color:#b9a5e8}
+.rebaja b{font-size:clamp(50px,6vw,76px);color:#b6ff3b;white-space:nowrap}
+.portada .oferta p.entrada{margin:0 0 22px}
+.promocion{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(24px,5vw,64px);align-items:center;background:#201536;border-radius:28px;padding:clamp(26px,4.5vw,56px)}
+.promocion h2{color:#fff}
+.claro .promocion p,.claro .promocion li{color:#e4dff0}
+.promocion li{padding:12px 0;border-bottom:1px solid #4a3a6e;font-size:17px}
+.claro .promocion .letra{margin-top:14px;font-size:14px;color:#c9c0dc}
 html{scroll-behavior:smooth}
 body{margin:0;background:#07080d;color:#faf9fe;font:17px/1.55 Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
 .w{width:min(1080px,90%);margin:auto}
@@ -134,8 +139,7 @@ footer a{color:inherit}
  .portada .w,.dudas{grid-template-columns:1fr;gap:34px}
  .portada p.entrada{margin:14px 0 18px}
  .btn{width:100%}
- .servicios,.trabajos,.alcance,.dos{grid-template-columns:1fr}
- .dos .hoy{order:-1}
+ .servicios,.trabajos,.alcance,.promocion{grid-template-columns:1fr}
  .franja{font-size:14px;padding:8px 5%}
  .alcance{gap:30px}
  ol,.prueba ol{grid-template-columns:1fr;gap:22px}
@@ -162,19 +166,22 @@ footer a{color:inherit}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head>
 <body data-tl-service="Páginas web"><script>document.body.dataset.tlService=tlVersion.servicio</script>
-<a class="franja en-promo" href="#promo">Hasta el 31 de diciembre: landing completa por <b class="junto">USD 300 + IVA</b>. Antes, <span class="junto">USD 500.</span></a>
+<a class="franja en-promo" href="#promo">Fin de año: <b class="junto">USD 200 menos</b> en tu landing completa</a>
 <header><div class="w"><a href="/"><img src="/assets/loop.png" alt="">THE LOOP</a><span>Cuenca y Guayaquil</span></div></header>
 <main>
 <section class="portada"><div class="w"><div>
-<p class="sobre">Páginas web para negocios en Ecuador</p>
+<p class="sobre sin-oferta">Páginas web para negocios en Ecuador</p>
+<div class="oferta"><p class="sobre">Promoción de fin de año, hasta el 31 de diciembre</p><h1>USD 200 menos en tu landing completa</h1>
+<div class="rebaja"><s>USD 500</s><b>USD 300</b></div>
+<p class="entrada">Te incluye los textos, y el dominio y el alojamiento del primer año. Son 3 cupos.</p></div>
 <div class="solo-a"><h1>Tu <span class="junto">landing page,</span> <span class="junto">desde USD 300 + IVA</span></h1>
 <p class="entrada">Una página con tu oferta, adaptada al celular y conectada a tu WhatsApp. También hacemos sitios y tiendas online.</p></div>
 <div class="solo-b"><h1>Que tu página responda <span class="junto">«¿precio?»</span> por ti</h1>
 <p class="entrada">Muestra qué vendes, cuánto cuesta y cómo pedirlo en una landing page desde USD 300 + IVA. También hacemos sitios y tiendas online.</p></div>
 <div class="solo-t"><h1>Tu tienda online: eligen, piden <span class="junto">y pagan ahí mismo</span></h1>
 <p class="entrada">Tus clientes ven colores, tallas y precios sin pedirte cada foto. La armamos según tus productos y formas de pago.</p></div>
-<a class="btn" id="principal" data-wa="portada" data-que="una página web" data-que-t="una tienda online" href="https://wa.me/593984006648?text=Hola%2C%20quiero%20cotizar%20una%20p%C3%A1gina%20web%20para%20mi%20negocio.%20%C2%BFMe%20cuentan%20c%C3%B3mo%20funciona%3F"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3.6 17A10 10 0 1 1 7 20.6L2 22Z"/></svg>Cotizar por WhatsApp</a>
-<p class="nota">Cotizar no tiene costo. <a href="#trabajos"><span class="no-t">Mira 4 páginas que ya hicimos</span><span class="solo-t">Mira una tienda que ya hicimos</span></a></p>
+<a class="btn" id="principal" data-wa="portada" data-que="una página web" data-que-p="la promoción de fin de año" data-que-t="una tienda online" href="https://wa.me/593984006648?text=Hola%2C%20quiero%20cotizar%20una%20p%C3%A1gina%20web%20para%20mi%20negocio.%20%C2%BFMe%20cuentan%20c%C3%B3mo%20funciona%3F"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3.6 17A10 10 0 1 1 7 20.6L2 22Z"/></svg><span class="sin-oferta">Cotizar por WhatsApp</span><span class="oferta">Quiero mi descuento</span></a>
+<p class="nota"><span class="sin-oferta">Cotizar no tiene costo.</span><span class="oferta">Precio final con IVA: USD 345.</span> <a href="#trabajos"><span class="no-t">Mira 4 páginas que ya hicimos</span><span class="solo-t">Mira una tienda que ya hicimos</span></a></p>
 </div>
 <div class="solo-t marco"><img loading="lazy" width="825" height="550" src="/assets/kantati-tienda.webp" alt="Tienda online de Kantati, con productos para el hogar y sus precios"></div>
 <div class="cel no-t"><img width="520" height="1125" fetchpriority="high" src="/assets/web/aziriz-celular.webp" alt="Página de Aziriz en un celular, con su precio y un botón para agendar por WhatsApp"></div>
@@ -187,7 +194,7 @@ footer a{color:inherit}
 
 <section><div class="w"><h2>¿Cuál necesita tu negocio?</h2>
 <div class="servicios">
-<article><h3>Landing page</h3><div class="precio" data-tl-price>Desde USD 300<span>+ IVA, por proyecto</span></div><p>Para vender un producto, un servicio o una promoción. La persona ve tu oferta y te escribe.</p><a class="pedir" data-wa="landing" data-que="una landing page" href="https://wa.me/593984006648?text=Hola%2C%20quiero%20cotizar%20una%20landing%20page%20para%20mi%20negocio.%20%C2%BFMe%20cuentan%20c%C3%B3mo%20funciona%3F">Quiero mi landing page</a></article>
+<article><h3>Landing page</h3><div class="precio sin-promo" data-tl-price>Desde USD 300<span>+ IVA, por proyecto</span></div><div class="precio en-promo"><s style="font-size:.65em;font-weight:600;color:#b9a5e8">USD 500</s> USD 300<span>Landing completa, hasta el 31 de diciembre</span></div><p>Para vender un producto, un servicio o una promoción. La persona ve tu oferta y te escribe.</p><a class="pedir" data-wa="landing" data-que="una landing page" data-que-p="la promoción de fin de año" href="https://wa.me/593984006648?text=Hola%2C%20quiero%20cotizar%20una%20landing%20page%20para%20mi%20negocio.%20%C2%BFMe%20cuentan%20c%C3%B3mo%20funciona%3F">Quiero mi landing page</a></article>
 <article><h3>Sitio web</h3><div class="precio">Desde USD 1.000<span>+ IVA, por proyecto</span></div><p>Cinco páginas para mostrar todo lo que ofreces, con formularios y analítica.</p><a class="pedir" data-wa="sitio" data-que="un sitio web" href="https://wa.me/593984006648?text=Hola%2C%20quiero%20cotizar%20un%20sitio%20web%20para%20mi%20negocio.%20%C2%BFMe%20cuentan%20c%C3%B3mo%20funciona%3F">Quiero mi sitio web</a></article>
 <article class="va-primero"><h3>Tienda online</h3><div class="precio">A medida<span>Según tus productos y formas de pago</span></div><p>Un catálogo donde tus clientes ven precios, eligen y compran.</p><a class="pedir" data-wa="tienda" data-que="una tienda online" href="https://wa.me/593984006648?text=Hola%2C%20quiero%20cotizar%20una%20tienda%20online%20para%20mi%20negocio.%20%C2%BFMe%20cuentan%20c%C3%B3mo%20funciona%3F">Quiero mi tienda online</a></article>
 </div></div></section>
@@ -207,13 +214,12 @@ footer a{color:inherit}
 <div><h3>Cómo entregas</h3><ul><li>Si haces envíos, y a qué ciudades</li><li>Si tus clientes pueden retirar en tu local</li></ul></div>
 </div><p style="margin-top:26px;max-width:44em">Cuéntanos esto por WhatsApp y te enviamos la cotización. Dominio y alojamiento se cotizan aparte.</p></div></section>
 
-<section class="claro en-promo" id="promo"><div class="w"><h2>Por USD 300, la landing de USD 500</h2>
-<p style="margin-top:14px;max-width:44em">Es nuestra promoción de fin de año. Termina el 31 de diciembre de 2026 y son 3 cupos.</p>
-<div class="dos">
-<div><h3>Landing básica</h3><div class="monto">USD 300</div><p>+ IVA. En total, USD 345.</p><ul><li>Una página para una sola oferta</li><li>Diseño adaptado al celular</li><li>Botón a tu WhatsApp, probado antes de publicar</li><li>Conteo de los clics a tu WhatsApp</li><li>Una ronda de cambios</li></ul><p>Este precio sigue igual en enero. Tú nos das los textos. Dominio y alojamiento van aparte.</p></div>
-<div class="hoy"><h3>Landing completa</h3><div class="monto"><s>USD 500</s> USD 300</div><p>+ IVA. En total, USD 345 en lugar de <span class="junto">USD 575</span>.</p><ul><li>Todo lo de la landing básica</li><li>Escribimos los textos contigo</li><li>Cada mensaje te llega con el código del anuncio que lo trajo</li><li>Dominio .com y alojamiento del primer año, a tu nombre</li><li>Una segunda ronda de cambios</li><li>A los 30 días revisamos contigo las visitas y los clics a tu WhatsApp</li></ul>
-<a class="btn" data-wa="promo" data-que="la promoción de fin de año" href="https://wa.me/593984006648?text=Hola%2C%20quiero%20cotizar%20la%20promoci%C3%B3n%20de%20fin%20de%20a%C3%B1o%20para%20mi%20negocio.%20%C2%BFMe%20cuentan%20c%C3%B3mo%20funciona%3F">Quiero la promoción</a>
-<p class="letra">Reservas tu cupo con el 50 % hasta el 31 de diciembre a las 23:59. Desde el 1 de enero, la landing completa vuelve a USD 500 + IVA. La publicidad y las renovaciones desde el segundo año no están incluidas.</p></div>
+<section class="claro en-promo" id="promo"><div class="w"><div class="promocion">
+<div><h2>Ahorras USD 200 en tu landing completa</h2><div class="rebaja"><s>USD 500</s><b>USD 300</b></div>
+<p style="margin-bottom:22px">Hasta el 31 de diciembre a las 23:59. Son 3 cupos y reservas el tuyo con el 50 %.</p>
+<a class="btn" data-wa="promo" data-que="la promoción de fin de año" href="https://wa.me/593984006648?text=Hola%2C%20quiero%20cotizar%20la%20promoci%C3%B3n%20de%20fin%20de%20a%C3%B1o%20para%20mi%20negocio.%20%C2%BFMe%20cuentan%20c%C3%B3mo%20funciona%3F">Quiero mi descuento</a>
+<p class="letra">Precio final con IVA: USD 345, antes USD 575. Desde el 1 de enero vuelve a USD 500 + IVA. No incluye publicidad ni renovaciones desde el segundo año.</p></div>
+<ul><li>Una página para una oferta, adaptada al celular</li><li>Escribimos los textos contigo</li><li>Dominio .com y alojamiento del primer año, a tu nombre</li><li>Botón a tu WhatsApp, probado antes de publicar</li><li>Cada mensaje te llega con el código del anuncio que lo trajo</li><li>Dos rondas de cambios</li><li>A los 30 días revisamos contigo las visitas y los clics a tu WhatsApp</li></ul>
 </div></div></section>
 
 <section class="claro no-t sin-promo"><div class="w"><h2>Esto cubre tu landing de USD 300</h2>
@@ -240,16 +246,17 @@ footer a{color:inherit}
 <p class="otra">¿Prefieres hablar? <a href="https://calendly.com/the-loop-marketing?utm_source=the-loop.site&amp;utm_medium=web&amp;utm_campaign=diagnostico&amp;utm_content=paginas-web">Agenda 30 minutos gratis</a></p></div></section>
 </main>
 <footer><div class="w">The Loop · Cuenca y Guayaquil, Ecuador · <a href="https://www.instagram.com/the.loop.agency/" rel="me noopener">Instagram</a></div></footer>
-<div class="fija"><span class="no-t">Desde<b>USD 300 + IVA</b></span><span class="solo-t">Tienda online<b>A medida</b></span><a class="btn" data-wa="barra" data-que="una página web" data-que-t="una tienda online" href="https://wa.me/593984006648?text=Hola%2C%20quiero%20cotizar%20una%20p%C3%A1gina%20web%20para%20mi%20negocio.%20%C2%BFMe%20cuentan%20c%C3%B3mo%20funciona%3F">Cotizar por WhatsApp</a></div>
+<div class="fija"><span class="no-t sin-oferta">Desde<b>USD 300 + IVA</b></span><span class="oferta"><s>USD 500</s><b>USD 300</b></span><span class="solo-t">Tienda online<b>A medida</b></span><a class="btn" data-wa="barra" data-que="una página web" data-que-p="la promoción de fin de año" data-que-t="una tienda online" href="https://wa.me/593984006648?text=Hola%2C%20quiero%20cotizar%20una%20p%C3%A1gina%20web%20para%20mi%20negocio.%20%C2%BFMe%20cuentan%20c%C3%B3mo%20funciona%3F">Cotizar por WhatsApp</a></div>
 <script>
 (() => {
   // Código corto al final del mensaje: anuncio y portada, por ejemplo [T1A]. Los reels abren la versión de tienda y llevan solo el anuncio: [T3].
   const q = new URLSearchParams(location.search);
   const tema = (q.get('utm_content') || '').match(/^T\d{1,2}(?!\d)/)?.[0] || '';
   const version = tlVersion.letra === 'T' ? '' : tlVersion.letra;
-  const ref = [tema, version].filter(Boolean).join('');
+  const enPromo = document.documentElement.classList.contains('promo');
+  const ref = [tema, enPromo ? '' : version].filter(Boolean).join('');
   document.querySelectorAll('[data-wa]').forEach(a => {
-    const que = !version && a.dataset.queT || a.dataset.que;
+    const que = version ? enPromo && a.dataset.queP || a.dataset.que : a.dataset.queT || a.dataset.que;
     const texto = `Hola, quiero cotizar ${que} para mi negocio. ¿Me cuentan cómo funciona?${ref ? ` [${ref}]` : ''}`;
     a.href = `https://wa.me/593984006648?text=${encodeURIComponent(texto)}`;
     // El evento Contact de Meta lo envía loop-meta.js, solo con consentimiento.
